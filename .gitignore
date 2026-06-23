@@ -1,26 +1,23 @@
 # dependencies
-node_modules
+node_modules/
 
 # next
-.next
-out
+.next/
+out/
 
-# production
-build
-
-# env
+# env (RECOMENDADO manter por segurança)
 .env
 .env*.local
 
-# debug
+# logs
 npm-debug.log*
 yarn-debug.log*
-yarn-error.log*
 pnpm-debug.log*
 
-# os/editor
+# os
 .DS_Store
 Thumbs.db
-.vscode
-.vercel
-.env*
+
+# editor
+.vscode/
+.vercel/
