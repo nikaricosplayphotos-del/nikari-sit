@@ -1,0 +1,180 @@
+/* Standalone collaborator (legacy "VIP") inset border preset.
+   "Legendary" gold treatment: luminous botanical trace + breathing aura,
+   sliding sheen, corner brackets, floating motes and a crest halo. */
+
+.cl-frame {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  isolation: isolate;
+  border-radius: inherit;
+  background:
+    radial-gradient(125% 80% at 50% -12%, rgba(64, 50, 24, 0.55), transparent 60%),
+    var(--cl-background, #0b0a09);
+}
+
+.cl-layer {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  transform-origin: center center;
+}
+
+.cl-frame__inset {
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+}
+
+/* ---------- upgraded botanical trace ---------- */
+.cl-frame .collaborator-botanical-frame {
+  --collaborator-botanical-stroke: var(--cl-gold);
+  --collaborator-botanical-crest: var(--cl-accent);
+}
+
+.cl-frame .collaborator-botanical-frame__border-trace--line {
+  stroke-width: 1.4px;
+  animation: cl-trace-pulse 6s ease-in-out infinite;
+}
+
+.cl-frame .collaborator-botanical-frame__crest-fleur {
+  animation: cl-crest-flicker 5s ease-in-out infinite;
+}
+
+/* ---------- aura ---------- */
+.cl-aura {
+  z-index: 1;
+  background:
+    radial-gradient(circle at 50% 4%, var(--cl-glow), transparent 42%),
+    radial-gradient(ellipse 82% 52% at 50% 100%, color-mix(in srgb, var(--cl-accent) 14%, transparent), transparent 72%);
+  animation: cl-breathe 7s ease-in-out infinite;
+}
+
+/* ---------- sliding sheen ---------- */
+.cl-sheen-layer {
+  z-index: 2;
+  overflow: hidden;
+}
+
+.cl-sheen {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: -55%;
+  width: 36%;
+  background: linear-gradient(105deg, transparent, rgba(255, 244, 214, 0.16), transparent);
+  transform: skewX(-16deg);
+  animation: cl-sheen 7.5s ease-in-out infinite;
+}
+
+/* ---------- crest halo ---------- */
+.cl-crest-halo {
+  position: absolute;
+  top: calc(100% * 5.25 / 150);
+  left: 50%;
+  z-index: 6;
+  width: 2.3rem;
+  height: 2.3rem;
+  transform: translate(-50%, -50%);
+  background: radial-gradient(circle, transparent 24%, var(--cl-glow) 44%, transparent 70%);
+  mix-blend-mode: screen;
+  opacity: 0.85;
+  animation: cl-breathe 6s ease-in-out infinite;
+}
+
+/* ---------- corner brackets ---------- */
+.cl-corner {
+  position: absolute;
+  z-index: 6;
+  width: 1.45rem;
+  height: 1.45rem;
+  border: 0 solid var(--cl-gold);
+  filter: drop-shadow(0 0 3px var(--cl-glow));
+}
+
+.cl-corner--tl { top: 0.55rem; left: 0.55rem; border-top-width: 1.4px; border-left-width: 1.4px; border-top-left-radius: 0.4rem; }
+.cl-corner--tr { top: 0.55rem; right: 0.55rem; border-top-width: 1.4px; border-right-width: 1.4px; border-top-right-radius: 0.4rem; }
+.cl-corner--bl { bottom: 0.55rem; left: 0.55rem; border-bottom-width: 1.4px; border-left-width: 1.4px; border-bottom-left-radius: 0.4rem; }
+.cl-corner--br { bottom: 0.55rem; right: 0.55rem; border-bottom-width: 1.4px; border-right-width: 1.4px; border-bottom-right-radius: 0.4rem; }
+
+.cl-corner::before {
+  content: '';
+  position: absolute;
+  width: 4px;
+  height: 4px;
+  background: var(--cl-accent);
+  border-radius: 50%;
+  box-shadow: 0 0 5px var(--cl-glow);
+}
+
+.cl-corner--tl::before { top: -2px; left: -2px; }
+.cl-corner--tr::before { top: -2px; right: -2px; }
+.cl-corner--bl::before { bottom: -2px; left: -2px; }
+.cl-corner--br::before { bottom: -2px; right: -2px; }
+
+/* ---------- floating motes ---------- */
+.cl-motes { z-index: 7; }
+
+.cl-mote {
+  position: absolute;
+  width: 2.5px;
+  height: 2.5px;
+  border-radius: 50%;
+  background: var(--cl-accent);
+  box-shadow: 0 0 6px var(--cl-glow);
+  opacity: 0;
+  animation: cl-mote 8s ease-in-out infinite;
+}
+
+.cl-mote:nth-child(1) { left: 18%; bottom: 10%; animation-delay: 0s; animation-duration: 8.4s; }
+.cl-mote:nth-child(2) { left: 36%; bottom: 6%; animation-delay: 1.6s; animation-duration: 9.2s; }
+.cl-mote:nth-child(3) { left: 52%; bottom: 9%; animation-delay: 3s; animation-duration: 8.8s; }
+.cl-mote:nth-child(4) { left: 68%; bottom: 6%; animation-delay: 1s; animation-duration: 9.6s; }
+.cl-mote:nth-child(5) { left: 82%; bottom: 12%; animation-delay: 3.8s; animation-duration: 8.6s; }
+.cl-mote:nth-child(6) { left: 28%; bottom: 16%; animation-delay: 5s; animation-duration: 9s; }
+.cl-mote:nth-child(7) { left: 74%; bottom: 15%; animation-delay: 4.2s; animation-duration: 9.4s; }
+
+@keyframes cl-breathe {
+  0%, 100% { filter: brightness(1); opacity: 0.78; }
+  50% { filter: brightness(1.25); opacity: 1; }
+}
+
+@keyframes cl-sheen {
+  0% { left: -55%; }
+  60%, 100% { left: 130%; }
+}
+
+@keyframes cl-trace-pulse {
+  0%, 100% { filter: drop-shadow(0 0 2px var(--cl-glow)); }
+  50% { filter: drop-shadow(0 0 6px var(--cl-glow)); }
+}
+
+@keyframes cl-crest-flicker {
+  0%, 100% { opacity: 0.9; filter: drop-shadow(0 0 4px var(--cl-glow)); }
+  50% { opacity: 1; filter: drop-shadow(0 0 9px var(--cl-glow)); }
+}
+
+@keyframes cl-mote {
+  0% { transform: translateY(8%) scale(0.5); opacity: 0; }
+  20% { opacity: 0.6; }
+  80% { opacity: 0.4; }
+  100% { transform: translateY(-190%) scale(1); opacity: 0; }
+}
+
+@media (min-width: 640px) {
+  .cl-crest-halo { top: calc(100% * 5.75 / 150); }
+}
+
+/* ---------- playback control ---------- */
+.cl-frame.is-paused *,
+.cl-frame.is-paused::before,
+.cl-frame.is-paused::after {
+  animation-play-state: paused !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cl-frame * { animation: none !important; }
+  .cl-sheen { display: none; }
+  .cl-mote { opacity: 0.4; }
+}

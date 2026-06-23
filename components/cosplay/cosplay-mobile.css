@@ -1,0 +1,30 @@
+@media (max-width: 1023px) {
+  html.cosplay-theme [data-cosplay-scroll] {
+    -webkit-overflow-scrolling: touch;
+    overscroll-behavior: contain;
+  }
+
+  html.cosplay-theme .cosplay-tab-nav-shell {
+    -webkit-overflow-scrolling: touch;
+  }
+}
+
+@media (max-width: 639px) {
+  html.cosplay-theme {
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  html.cosplay-theme .cosplay-touch-target {
+    min-height: 2.75rem;
+    min-width: 2.75rem;
+  }
+
+  html.cosplay-theme .cosplay-mobile-stack {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  html.cosplay-theme .cosplay-mobile-full {
+    width: 100%;
+  }
+}

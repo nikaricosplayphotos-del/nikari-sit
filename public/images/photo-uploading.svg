@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="400" height="500" viewBox="0 0 400 500" fill="none">
+  <rect width="400" height="500" fill="#0b0b0d"/>
+  <rect x="40" y="40" width="320" height="420" rx="24" stroke="#ff6600" stroke-opacity="0.25" stroke-width="2" stroke-dasharray="8 8"/>
+  <circle cx="200" cy="230" r="28" stroke="#ff6600" stroke-width="4" stroke-linecap="round" stroke-dasharray="44 88">
+    <animateTransform attributeName="transform" type="rotate" from="0 200 230" to="360 200 230" dur="1s" repeatCount="indefinite"/>
+  </circle>
+  <text x="200" y="310" text-anchor="middle" fill="#ff6600" fill-opacity="0.7" font-family="Arial, sans-serif" font-size="18" font-weight="700">ENVIANDO</text>
+</svg>

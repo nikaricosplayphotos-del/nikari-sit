@@ -1,0 +1,16 @@
+.lf-frame__photo {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+  object-position: center 20%;
+}
+
+.lf-frame__photo--mock {
+  background:
+    radial-gradient(circle at 50% 28%, rgba(255, 255, 255, 0.08), transparent 45%),
+    linear-gradient(180deg, #1a1c28 0%, #12141c 55%, #0c0d12 100%);
+}

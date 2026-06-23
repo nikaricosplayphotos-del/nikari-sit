@@ -1,0 +1,119 @@
+.celestial-garden-art {
+  pointer-events: none;
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  border-radius: inherit;
+  contain: layout style paint;
+}
+
+.celestial-garden-art__bg {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  background:
+    radial-gradient(ellipse 52% 44% at 50% 72%, rgba(196, 181, 253, 0.22) 0%, transparent 58%),
+    radial-gradient(ellipse 48% 40% at 28% 78%, rgba(186, 230, 253, 0.14) 0%, transparent 52%),
+    radial-gradient(ellipse 44% 38% at 72% 76%, rgba(221, 214, 254, 0.12) 0%, transparent 50%),
+    radial-gradient(ellipse 64% 52% at 50% 38%, rgba(240, 249, 255, 0.2) 0%, transparent 62%),
+    linear-gradient(168deg, #ede9fe 0%, #f0f9ff 28%, #ddd6fe 58%, #e0e7ff 100%);
+}
+
+.celestial-garden-art__bg-img {
+  object-fit: cover;
+  object-position: center 42%;
+}
+
+.celestial-garden-art__vignette {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: radial-gradient(
+    ellipse 94% 90% at 50% 50%,
+    transparent 48%,
+    rgba(196, 181, 253, 0.1) 82%,
+    rgba(167, 139, 250, 0.08) 100%
+  );
+}
+
+.celestial-garden-art__side-lilies {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  overflow: visible;
+}
+
+.celestial-garden-art__side-lily {
+  position: absolute;
+  bottom: 0;
+  display: flex;
+  align-items: flex-end;
+  transform-origin: 50% 100%;
+  will-change: transform;
+}
+
+.celestial-garden-art__side-lily--left {
+  left: -2%;
+  width: clamp(4.5rem, 18vw, 7.5rem);
+  height: 78%;
+}
+
+.celestial-garden-art__side-lily--right {
+  right: -2%;
+  width: clamp(4.5rem, 18vw, 7.5rem);
+  height: 82%;
+}
+
+.celestial-garden-art__side-lily-grow {
+  display: flex;
+  align-items: flex-end;
+  width: 100%;
+  height: 100%;
+}
+
+.celestial-garden-art__side-lily--mid {
+  height: 68%;
+  opacity: 0.72;
+}
+
+.celestial-garden-art__side-lily--back {
+  height: 58%;
+  opacity: 0.48;
+}
+
+.celestial-garden-art__side-lily-svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.celestial-garden-art__petals {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  overflow: hidden;
+  border-radius: inherit;
+}
+
+.celestial-garden-art__petal {
+  position: absolute;
+  top: -4%;
+  display: block;
+  color: var(--cga-petal-color, #f8fafc);
+  filter: drop-shadow(0 0 4px rgba(125, 211, 252, 0.22));
+  will-change: transform, opacity;
+}
+
+.celestial-garden-art__petal-svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  fill: currentColor;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .celestial-garden-art__side-lily,
+  .celestial-garden-art__petal {
+    will-change: auto;
+  }
+}

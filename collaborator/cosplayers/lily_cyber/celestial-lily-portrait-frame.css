@@ -1,0 +1,445 @@
+/** Moldura retrato — foto dominante, ambiente vivo sobreposto nas bordas. */
+
+.clpf {
+  pointer-events: none;
+  position: absolute;
+  inset: 0;
+  isolation: isolate;
+  overflow: hidden;
+  border-radius: inherit;
+  background: transparent;
+}
+
+.clpf__photo {
+  pointer-events: auto;
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  overflow: hidden;
+  border-radius: inherit;
+  background: #08090c;
+}
+
+.clpf__photo > * {
+  width: 100%;
+  height: 100%;
+}
+
+.clpf__vignette {
+  pointer-events: none;
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  border-radius: inherit;
+  background: radial-gradient(
+    ellipse 92% 90% at 50% 48%,
+    transparent 62%,
+    color-mix(in srgb, var(--ol-vignette, rgba(15, 23, 42, 0.14)) 40%, transparent) 86%,
+    var(--ol-vignette, rgba(15, 23, 42, 0.14)) 100%
+  );
+}
+
+.clpf__edge-atmosphere {
+  pointer-events: none;
+  position: absolute;
+  inset: 0;
+  z-index: 8;
+  border-radius: inherit;
+  background:
+    linear-gradient(90deg, rgba(125, 211, 252, 0.07) 0%, transparent 7%, transparent 93%, rgba(221, 214, 254, 0.06) 100%),
+    linear-gradient(0deg, rgba(125, 211, 252, 0.08) 0%, transparent 10%, transparent 88%, rgba(221, 214, 254, 0.04) 100%);
+}
+
+.clpf__layer {
+  pointer-events: none;
+  position: absolute;
+  inset: 0;
+  overflow: visible;
+  border-radius: inherit;
+}
+
+.clpf__layer--lilies-back {
+  z-index: 3;
+}
+
+.clpf__layer--lilies-mid {
+  z-index: 4;
+}
+
+.clpf__layer--lilies-front {
+  z-index: 6;
+}
+
+.clpf__side-spray {
+  pointer-events: none;
+  position: absolute;
+  bottom: 0;
+  display: flex;
+  align-items: flex-end;
+  overflow: visible;
+}
+
+.clpf__side-spray--left {
+  left: -6%;
+}
+
+.clpf__side-spray--right {
+  right: -6%;
+  transform: scaleX(-1);
+}
+
+.clpf__side-spray--back {
+  width: clamp(2.75rem, 14vw, 4.25rem);
+  height: 48%;
+  opacity: 0.38;
+}
+
+.clpf__side-spray--mid {
+  width: clamp(3.1rem, 16vw, 4.85rem);
+  height: 58%;
+  opacity: 0.62;
+}
+
+.clpf__side-spray--front {
+  width: clamp(3.5rem, 18vw, 5.35rem);
+  height: 68%;
+  opacity: 0.92;
+}
+
+.clpf__side-spray-grow {
+  width: 100%;
+  height: 100%;
+  transform-origin: 50% 100%;
+  will-change: transform;
+  animation:
+    clpfSideSprayGrow 2.6s cubic-bezier(0.22, 1, 0.36, 1) both,
+    clpfSideSprayBreathe 5.2s ease-in-out 2.8s infinite;
+}
+
+.clpf__side-spray-grow--left.clpf__side-spray-grow--back {
+  animation-delay: 0.15s, 3s;
+}
+
+.clpf__side-spray-grow--left.clpf__side-spray-grow--mid {
+  animation-delay: 0.35s, 3.2s;
+}
+
+.clpf__side-spray-grow--left.clpf__side-spray-grow--front {
+  animation-delay: 0.55s, 3.4s;
+}
+
+.clpf__side-spray-grow--right.clpf__side-spray-grow--back {
+  animation-delay: 0.25s, 3.1s;
+}
+
+.clpf__side-spray-grow--right.clpf__side-spray-grow--mid {
+  animation-delay: 0.45s, 3.3s;
+}
+
+.clpf__side-spray-grow--right.clpf__side-spray-grow--front {
+  animation-delay: 0.65s, 3.5s;
+}
+
+.clpf__side-spray--back .clpf__side-spray-grow {
+  filter: blur(3.5px) saturate(0.82);
+}
+
+.clpf__side-spray--mid .clpf__side-spray-grow {
+  filter: blur(0.8px) saturate(0.92);
+}
+
+.clpf__side-spray--front .clpf__side-spray-grow {
+  filter:
+    drop-shadow(0 2px 4px rgba(30, 64, 120, 0.16))
+    drop-shadow(0 0 10px rgba(125, 211, 252, 0.32))
+    contrast(1.08);
+}
+
+.clpf__side-spray-svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+@keyframes clpfSideSprayGrow {
+  0% {
+    opacity: 0;
+    transform: scaleY(0);
+  }
+
+  100% {
+    opacity: 1;
+    transform: scaleY(1);
+  }
+}
+
+@keyframes clpfSideSprayBreathe {
+  0%,
+  100% {
+    transform: rotate(0deg) scaleY(1);
+  }
+
+  25% {
+    transform: rotate(3.4deg) scaleY(1.018);
+  }
+
+  50% {
+    transform: rotate(0deg) scaleY(1.004);
+  }
+
+  75% {
+    transform: rotate(-3.4deg) scaleY(1.018);
+  }
+}
+
+.clpf__lily {
+  pointer-events: none;
+  position: absolute;
+  z-index: 1;
+  width: var(--clpf-lily-width, 1.4rem);
+  height: var(--clpf-lily-height, 1.9rem);
+  transform: translateX(-50%);
+}
+
+.clpf__lily-body {
+  pointer-events: none;
+  display: block;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  transform: translate3d(0, 0, 0) scale(0);
+  transform-origin: 50% 100%;
+  will-change: transform, opacity;
+  animation: clpfLilyLifeCycle var(--clpf-lily-duration, 11s) cubic-bezier(0.42, 0, 0.58, 1)
+    var(--clpf-lily-delay, 0s) both;
+}
+
+.clpf__lily-body--static,
+.clpf__lily--static .clpf__lily-body {
+  animation: none;
+  opacity: var(--clpf-lily-peak-opacity, 0.5);
+  transform: translate3d(0, 0, 0) scale(var(--clpf-lily-scale, 1)) rotate(var(--clpf-lily-tilt, 0deg));
+}
+
+.clpf__lily-svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.clpf__lily--back .clpf__lily-body {
+  filter: blur(3px) saturate(0.85);
+}
+
+.clpf__lily--mid .clpf__lily-body {
+  filter: blur(0.8px) saturate(0.94);
+}
+
+.clpf__lily--front .clpf__lily-body {
+  filter:
+    drop-shadow(0 2px 4px rgba(30, 64, 120, 0.18))
+    drop-shadow(0 0 8px rgba(240, 249, 255, 0.45))
+    drop-shadow(0 0 12px rgba(125, 211, 252, 0.35))
+    contrast(1.1);
+}
+
+.clpf__petals {
+  pointer-events: none;
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  overflow: hidden;
+  opacity: 0.52;
+}
+
+.clpf__petal-track {
+  position: absolute;
+  top: -3%;
+  left: var(--clpf-petal-left, 50%);
+  width: 0;
+  height: 104%;
+  overflow: visible;
+}
+
+.clpf__petal-mover {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 0;
+  height: 100%;
+  opacity: 0;
+  will-change: transform, opacity;
+  animation: clpfPetalDrift var(--clpf-petal-duration, 12s) ease-in-out infinite;
+  animation-delay: var(--clpf-petal-delay, 0s);
+  animation-fill-mode: backwards;
+}
+
+.clpf__petal {
+  position: absolute;
+  top: 0;
+  left: 0;
+  display: block;
+  width: var(--clpf-petal-width, 10px);
+  height: var(--clpf-petal-height, 16px);
+  color: #f0f9ff;
+  filter: drop-shadow(0 0 3px rgba(125, 211, 252, 0.16));
+}
+
+.clpf__petal-svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  fill: currentColor;
+}
+
+@keyframes clpfLilyLifeCycle {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 0, 0) scale(0) rotate(var(--clpf-lily-tilt, 0deg));
+  }
+
+  5% {
+    opacity: calc(var(--clpf-lily-peak-opacity, 0.6) * 0.1);
+    transform: translate3d(0, 0, 0) scale(calc(var(--clpf-lily-scale, 1) * 0.14)) rotate(var(--clpf-lily-tilt, 0deg));
+  }
+
+  12% {
+    opacity: calc(var(--clpf-lily-peak-opacity, 0.6) * 0.35);
+    transform: translate3d(1px, 0, 0) scale(calc(var(--clpf-lily-scale, 1) * 0.48)) rotate(var(--clpf-lily-tilt, 0deg));
+  }
+
+  20% {
+    opacity: calc(var(--clpf-lily-peak-opacity, 0.6) * 0.65);
+    transform: translate3d(-1px, 0, 0) scale(calc(var(--clpf-lily-scale, 1) * 0.82)) rotate(var(--clpf-lily-tilt, 0deg));
+  }
+
+  28% {
+    opacity: var(--clpf-lily-peak-opacity, 0.6);
+    transform: translate3d(0, 0, 0) scale(calc(var(--clpf-lily-scale, 1) * 1.04)) rotate(var(--clpf-lily-tilt, 0deg));
+  }
+
+  36% {
+    transform: translate3d(-1px, 0, 0) scale(var(--clpf-lily-scale, 1)) rotate(var(--clpf-lily-tilt, 0deg));
+  }
+
+  58% {
+    opacity: var(--clpf-lily-peak-opacity, 0.6);
+    transform: translate3d(1px, 0, 0) scale(var(--clpf-lily-scale, 1)) rotate(var(--clpf-lily-tilt, 0deg));
+  }
+
+  72% {
+    opacity: calc(var(--clpf-lily-peak-opacity, 0.6) * 0.95);
+    transform: translate3d(-1px, -1px, 0) scale(calc(var(--clpf-lily-scale, 1) * 0.99)) rotate(var(--clpf-lily-tilt, 0deg));
+  }
+
+  84% {
+    opacity: calc(var(--clpf-lily-peak-opacity, 0.6) * 0.55);
+    transform: translate3d(0, -2px, 0) scale(calc(var(--clpf-lily-scale, 1) * 0.96)) rotate(var(--clpf-lily-tilt, 0deg));
+  }
+
+  93% {
+    opacity: calc(var(--clpf-lily-peak-opacity, 0.6) * 0.2);
+    transform: translate3d(var(--clpf-lily-exit-drift, 3px), -6px, 0)
+      scale(calc(var(--clpf-lily-scale, 1) * 0.9)) rotate(var(--clpf-lily-tilt, 0deg));
+  }
+
+  100% {
+    opacity: 0;
+    transform: translate3d(var(--clpf-lily-exit-drift, 3px), -10px, 0) scale(calc(var(--clpf-lily-scale, 1) * 0.86))
+      rotate(var(--clpf-lily-tilt, 0deg));
+  }
+}
+
+.clpf__petal-pass-track {
+  position: absolute;
+  top: var(--clpf-petal-top, 50%);
+  left: -4%;
+  width: 108%;
+  height: 0;
+  overflow: visible;
+}
+
+.clpf__petal-mover--pass {
+  animation: clpfPetalPass var(--clpf-petal-duration, 16s) ease-in-out infinite;
+  animation-delay: var(--clpf-petal-delay, 0s);
+  animation-fill-mode: backwards;
+}
+
+@keyframes clpfPetalPass {
+  0% {
+    opacity: 0;
+    transform: translate3d(-8%, 0, 0) rotate(-22deg) scale(0.72);
+  }
+
+  12% {
+    opacity: var(--clpf-petal-opacity, 0.22);
+    transform: translate3d(4%, 0, 0) rotate(-10deg) scale(0.88);
+  }
+
+  50% {
+    opacity: var(--clpf-petal-opacity, 0.22);
+    transform: translate3d(48%, -2px, 0) rotate(8deg) scale(1);
+  }
+
+  88% {
+    opacity: calc(var(--clpf-petal-opacity, 0.22) * 0.55);
+    transform: translate3d(92%, 1px, 0) rotate(18deg) scale(0.92);
+  }
+
+  100% {
+    opacity: 0;
+    transform: translate3d(108%, 0, 0) rotate(26deg) scale(0.82);
+  }
+}
+
+@keyframes clpfPetalDrift {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, -6px, 0) rotate(-18deg) scale(0.7);
+  }
+
+  8% {
+    opacity: calc(var(--clpf-petal-opacity, 0.3) * 0.4);
+    transform: translate3d(2px, 0, 0) rotate(-8deg) scale(0.85);
+  }
+
+  18% {
+    opacity: var(--clpf-petal-opacity, 0.3);
+    transform: translate3d(-3px, 18%, 0) rotate(12deg) scale(1);
+  }
+
+  48% {
+    opacity: var(--clpf-petal-opacity, 0.3);
+    transform: translate3d(4px, 52%, 0) rotate(38deg) scale(1);
+  }
+
+  78% {
+    opacity: calc(var(--clpf-petal-opacity, 0.3) * 0.65);
+    transform: translate3d(-2px, 82%, 0) rotate(58deg) scale(0.95);
+  }
+
+  92% {
+    opacity: calc(var(--clpf-petal-opacity, 0.3) * 0.2);
+    transform: translate3d(1px, 96%, 0) rotate(48deg) scale(0.88);
+  }
+
+  100% {
+    opacity: 0;
+    transform: translate3d(0, 104%, 0) rotate(62deg) scale(0.82);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .clpf__lily-body,
+  .clpf__petal-mover,
+  .clpf__petal-mover--pass,
+  .clpf__side-spray-grow {
+    animation: none;
+    will-change: auto;
+  }
+
+  .clpf__side-spray-grow {
+    opacity: 1;
+    transform: scaleY(1);
+  }
+}

@@ -1,0 +1,12 @@
+/** Pausa animações fora da viewport — preserva progresso (animation-play-state). */
+
+.lc-collaborator-card.cl-lily-animations-paused .lc-collaborator-card__living-lily-body,
+.lc-collaborator-card.cl-lily-animations-paused .lc-collaborator-card__side-spray-grow,
+.lc-collaborator-card.cl-lily-animations-paused .lc-collaborator-card__falling-petal-mover,
+.lc-collaborator-card.cl-lily-animations-paused .lc-collaborator-card__celestial-pulse,
+.lc-collaborator-card.cl-lily-animations-paused .lc-collaborator-card__garden-mist,
+.clpf.cl-lily-animations-paused .clpf__lily-body,
+.clpf.cl-lily-animations-paused .clpf__side-spray-grow,
+.clpf.cl-lily-animations-paused .clpf__petal-mover {
+  animation-play-state: paused !important;
+}

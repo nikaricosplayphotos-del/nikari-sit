@@ -1,0 +1,9 @@
+/** Pausa animações fora da viewport / com lightbox aberto — preserva progresso. */
+
+.sb-collaborator-card.sb-collaborator-animations-paused .sb-collaborator-card__pulse,
+.sb-collaborator-card.sb-collaborator-animations-paused .sb-collaborator-card__garden-mist,
+.sb-collaborator-card.sb-collaborator-animations-paused .sb-collaborator-card__spirit-wisp,
+.sb-collaborator-card.sb-collaborator-animations-paused .sb-collaborator-card__falling-petal-mover,
+.sb-collaborator-card.sb-collaborator-animations-paused .sb-collaborator-card__spirit-orb {
+  animation-play-state: paused !important;
+}

@@ -1,0 +1,505 @@
+/* ============================================================================
+   COLABORADOR — special-edition gallery frame for cosplay profile cards
+   ----------------------------------------------------------------------------
+   Replaces the old "VIP" badge. Communicates friendship, creative partnership,
+   trust and community — handcrafted, welcoming, premium but never elitist.
+
+   Seal: ✦ COLABORADOR ✦  /  "Part of the creative team" — a recognition seal,
+   not a status title.
+
+   Palette: pearl white · matte silver · soft blue · lavender · very subtle
+   holographic gradients. No gold, no harsh neon, no over-saturation.
+
+   Self-contained & responsive. Ship as-is or port the tokens/classes.
+============================================================================ */
+
+:root {
+  /* — core palette ——————————————————————————————————————————————— */
+  --collab-pearl: #f4f6fb;
+  --collab-pearl-dim: #e4e8f2;
+  --collab-silver: #c2c9d8;
+  --collab-silver-deep: #9aa4ba;
+  --collab-blue: #8fb3ec;
+  --collab-blue-soft: #b9d0f4;
+  --collab-lavender: #c7bdf0;
+  --collab-lavender-soft: #ddd6f7;
+  --collab-ink: #1b2233;
+  --collab-ink-soft: #424c63;
+
+  /* — holographic sheen (soft, low-saturation) ——————————————————— */
+  --collab-holo: linear-gradient(
+    115deg,
+    rgba(199, 189, 240, 0) 0%,
+    rgba(185, 208, 244, 0.55) 28%,
+    rgba(244, 246, 251, 0.85) 46%,
+    rgba(199, 189, 240, 0.55) 64%,
+    rgba(143, 179, 236, 0) 100%
+  );
+
+  /* — frame surface ——————————————————————————————————————————————— */
+  --collab-surface: linear-gradient(
+      168deg,
+      rgba(244, 246, 251, 0.06) 0%,
+      rgba(199, 189, 240, 0.04) 34%,
+      transparent 60%
+    ),
+    linear-gradient(145deg, #11151f 0%, #0c0f17 54%, #0e1119 100%);
+
+  --collab-radius: 22px;
+  --collab-border: 1px solid rgba(194, 201, 216, 0.18);
+  --collab-shadow: 0 24px 60px -28px rgba(8, 11, 20, 0.85),
+    0 0 0 1px rgba(185, 208, 244, 0.06),
+    0 0 48px -12px rgba(143, 179, 236, 0.12);
+  --collab-ease: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* ----------------------------------------------------------------------------
+   Demo stage (only for the standalone preview — safe to delete on integration)
+---------------------------------------------------------------------------- */
+.collab-stage {
+  min-height: 100vh;
+  margin: 0;
+  padding: clamp(1.5rem, 4vw, 4rem) clamp(1rem, 4vw, 3rem);
+  display: grid;
+  place-items: start center;
+  gap: clamp(1.5rem, 4vw, 3rem);
+  background:
+    radial-gradient(120% 80% at 80% -10%, rgba(143, 179, 236, 0.12), transparent 60%),
+    radial-gradient(100% 70% at 0% 110%, rgba(199, 189, 240, 0.1), transparent 55%),
+    #070912;
+  color: var(--collab-pearl);
+  font-family: "Inter", "Segoe UI", system-ui, -apple-system, sans-serif;
+}
+
+.collab-stage__intro {
+  max-width: 34rem;
+  text-align: center;
+}
+
+.collab-stage__intro h1 {
+  margin: 0;
+  font-size: clamp(1.25rem, 3vw, 1.75rem);
+  font-weight: 800;
+  letter-spacing: 0.04em;
+}
+
+.collab-stage__intro p {
+  margin: 0.6rem 0 0;
+  font-size: 0.9rem;
+  line-height: 1.6;
+  color: rgba(244, 246, 251, 0.55);
+}
+
+.collab-grid {
+  width: min(100%, 1100px);
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
+  gap: clamp(1.25rem, 3vw, 2rem);
+}
+
+/* ============================================================================
+   THE FRAME
+============================================================================ */
+.collab-card {
+  --glow: 0;
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  flex-direction: column;
+  border-radius: var(--collab-radius);
+  border: var(--collab-border);
+  background: var(--collab-surface);
+  box-shadow: var(--collab-shadow);
+  overflow: hidden;
+  transition: transform 0.7s var(--collab-ease), box-shadow 0.7s var(--collab-ease);
+  will-change: transform;
+}
+
+.collab-card:hover,
+.collab-card:focus-within {
+  --glow: 1;
+  transform: translateY(-5px);
+  box-shadow: 0 34px 74px -26px rgba(8, 11, 20, 0.9),
+    0 0 0 1px rgba(185, 208, 244, 0.14),
+    0 0 66px -8px rgba(143, 179, 236, 0.28);
+}
+
+/* — animated holographic border sweep ——————————————————————————————— */
+.collab-card__sweep {
+  pointer-events: none;
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  border-radius: inherit;
+  padding: 1px;
+  background: var(--collab-holo);
+  background-size: 280% 280%;
+  background-position: 120% 50%;
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  opacity: 0;
+  transition: opacity 0.5s var(--collab-ease);
+}
+
+.collab-card:hover .collab-card__sweep,
+.collab-card:focus-within .collab-card__sweep {
+  opacity: 0.9;
+  animation: collab-sweep 1.9s var(--collab-ease);
+}
+
+@keyframes collab-sweep {
+  from { background-position: 120% 50%; }
+  to { background-position: -60% 50%; }
+}
+
+/* — glass-like top highlight (always-on, very subtle) ——————————————— */
+.collab-card__gloss {
+  pointer-events: none;
+  position: absolute;
+  inset: 0 0 auto;
+  z-index: 5;
+  height: 38%;
+  border-radius: inherit;
+  background: linear-gradient(
+    180deg,
+    rgba(244, 246, 251, 0.1) 0%,
+    rgba(244, 246, 251, 0.03) 38%,
+    transparent 100%
+  );
+  mix-blend-mode: screen;
+}
+
+/* — glowing corner accents ————————————————————————————————————————— */
+.collab-card__corner {
+  pointer-events: none;
+  position: absolute;
+  z-index: 6;
+  width: 30px;
+  height: 30px;
+  border: 0 solid rgba(185, 208, 244, 0.55);
+  opacity: calc(0.4 + var(--glow) * 0.55);
+  filter: drop-shadow(0 0 6px rgba(143, 179, 236, calc(0.25 + var(--glow) * 0.4)));
+  transition: opacity 0.6s var(--collab-ease), filter 0.6s var(--collab-ease);
+}
+
+.collab-card__corner--tl { top: 12px; left: 12px; border-top-width: 1.5px; border-left-width: 1.5px; border-top-left-radius: 8px; }
+.collab-card__corner--tr { top: 12px; right: 12px; border-top-width: 1.5px; border-right-width: 1.5px; border-top-right-radius: 8px; }
+.collab-card__corner--bl { bottom: 12px; left: 12px; border-bottom-width: 1.5px; border-left-width: 1.5px; border-bottom-left-radius: 8px; }
+.collab-card__corner--br { bottom: 12px; right: 12px; border-bottom-width: 1.5px; border-right-width: 1.5px; border-bottom-right-radius: 8px; }
+
+/* — floating light particles ——————————————————————————————————————— */
+.collab-card__particles {
+  pointer-events: none;
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  overflow: hidden;
+  border-radius: inherit;
+  opacity: calc(0.5 + var(--glow) * 0.5);
+  transition: opacity 0.6s var(--collab-ease);
+}
+
+.collab-card__particle {
+  position: absolute;
+  width: 4px;
+  height: 4px;
+  border-radius: 999px;
+  background: radial-gradient(circle, rgba(244, 246, 251, 0.9), rgba(199, 189, 240, 0));
+  animation: collab-float linear infinite;
+}
+
+.collab-card__particle:nth-child(1) { left: 16%; bottom: -8%; animation-duration: 11s; animation-delay: 0s; }
+.collab-card__particle:nth-child(2) { left: 38%; bottom: -8%; animation-duration: 14s; animation-delay: -3s; opacity: 0.6; }
+.collab-card__particle:nth-child(3) { left: 62%; bottom: -8%; animation-duration: 9s;  animation-delay: -5s; }
+.collab-card__particle:nth-child(4) { left: 82%; bottom: -8%; animation-duration: 13s; animation-delay: -1.5s; opacity: 0.7; }
+.collab-card__particle:nth-child(5) { left: 50%; bottom: -8%; animation-duration: 16s; animation-delay: -7s; opacity: 0.5; }
+
+@keyframes collab-float {
+  0% { transform: translateY(0) scale(0.6); opacity: 0; }
+  12% { opacity: 1; }
+  88% { opacity: 1; }
+  100% { transform: translateY(-360px) scale(1); opacity: 0; }
+}
+
+/* — film-strip motif (left edge) ——————————————————————————————————— */
+.collab-card__film {
+  pointer-events: none;
+  position: absolute;
+  z-index: 6;
+  top: 22%;
+  bottom: 22%;
+  left: 0;
+  width: 12px;
+  border-right: 1px solid rgba(194, 201, 216, 0.14);
+  background: repeating-linear-gradient(
+    180deg,
+    transparent 0,
+    transparent 7px,
+    rgba(244, 246, 251, 0.16) 7px,
+    rgba(244, 246, 251, 0.16) 12px
+  );
+  opacity: calc(0.4 + var(--glow) * 0.4);
+  transition: opacity 0.6s var(--collab-ease);
+}
+
+/* — photo area ————————————————————————————————————————————————————— */
+.collab-card__media {
+  position: relative;
+  aspect-ratio: 4 / 5;
+  overflow: hidden;
+  background:
+    radial-gradient(120% 90% at 70% 0%, rgba(143, 179, 236, 0.28), transparent 60%),
+    radial-gradient(100% 80% at 10% 100%, rgba(199, 189, 240, 0.26), transparent 55%),
+    linear-gradient(160deg, #2a3346 0%, #1a2030 60%, #141a27 100%);
+}
+
+.collab-card__media img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* soft light reflection drifting over the photo on hover */
+.collab-card__media::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(115deg, transparent 35%, rgba(244, 246, 251, 0.14) 48%, transparent 60%);
+  background-size: 220% 220%;
+  background-position: 130% 50%;
+  mix-blend-mode: screen;
+  opacity: 0;
+  transition: opacity 0.5s var(--collab-ease);
+}
+
+.collab-card:hover .collab-card__media::after { opacity: 1; animation: collab-sweep 2s var(--collab-ease); }
+
+/* fade the photo into the card body */
+.collab-card__media-veil {
+  pointer-events: none;
+  position: absolute;
+  inset: auto 0 0;
+  height: 58%;
+  background: linear-gradient(180deg, transparent 0%, rgba(12, 15, 23, 0.78) 76%, #0c0f17 100%);
+}
+
+/* ============================================================================
+   RECOGNITION SEAL  ·  ✦ COLABORADOR ✦
+============================================================================ */
+.collab-card__seal {
+  position: absolute;
+  z-index: 7;
+  top: 14px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.18rem;
+  padding: 0.5rem 1.05rem 0.55rem;
+  border-radius: 15px;
+  border: 1px solid rgba(185, 208, 244, 0.32);
+  background: linear-gradient(135deg, rgba(244, 246, 251, 0.18), rgba(199, 189, 240, 0.1));
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+  box-shadow: 0 10px 26px -12px rgba(8, 11, 20, 0.6),
+    0 0 22px -6px rgba(143, 179, 236, calc(0.35 + var(--glow) * 0.35)),
+    inset 0 1px 0 rgba(244, 246, 251, 0.28);
+  overflow: hidden;
+  transition: box-shadow 0.6s var(--collab-ease);
+}
+
+/* glass shimmer that crosses the seal on hover */
+.collab-card__seal::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(115deg, transparent 38%, rgba(244, 246, 251, 0.45) 50%, transparent 62%);
+  background-size: 250% 100%;
+  background-position: 130% 0;
+  opacity: 0;
+  transition: opacity 0.4s var(--collab-ease);
+}
+
+.collab-card:hover .collab-card__seal::before,
+.collab-card:focus-within .collab-card__seal::before {
+  opacity: 1;
+  animation: collab-seal-shimmer 1.8s var(--collab-ease);
+}
+
+@keyframes collab-seal-shimmer {
+  from { background-position: 130% 0; }
+  to { background-position: -130% 0; }
+}
+
+.collab-card__seal-title {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.625rem;
+  font-weight: 800;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: var(--collab-pearl);
+  text-shadow: 0 0 12px rgba(185, 208, 244, 0.45);
+}
+
+.collab-card__seal-star {
+  width: 9px;
+  height: 9px;
+  color: var(--collab-blue-soft);
+  filter: drop-shadow(0 0 5px rgba(143, 179, 236, 0.7));
+  animation: collab-twinkle 3.4s ease-in-out infinite;
+}
+.collab-card__seal-star:last-child { animation-delay: 1.7s; }
+
+@keyframes collab-twinkle {
+  0%, 100% { opacity: 0.65; transform: scale(0.85) rotate(0deg); }
+  50% { opacity: 1; transform: scale(1) rotate(90deg); }
+}
+
+.collab-card__seal-sub {
+  font-size: 0.5rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: rgba(244, 246, 251, 0.62);
+}
+
+/* tiny aperture watermark inside the media, top-left, as a craft detail */
+.collab-card__aperture {
+  position: absolute;
+  z-index: 6;
+  top: 16px;
+  left: 22px;
+  width: 22px;
+  height: 22px;
+  color: rgba(185, 208, 244, 0.5);
+  opacity: calc(0.5 + var(--glow) * 0.45);
+  filter: drop-shadow(0 0 5px rgba(143, 179, 236, 0.4));
+  animation: collab-rotate 18s linear infinite;
+  transition: opacity 0.6s var(--collab-ease);
+}
+
+@keyframes collab-rotate { to { transform: rotate(360deg); } }
+
+/* — content ———————————————————————————————————————————————————————— */
+.collab-card__body {
+  position: relative;
+  z-index: 7;
+  margin-top: -16%;
+  padding: 0 1.25rem 1.4rem 1.5rem;
+}
+
+.collab-card__name {
+  margin: 0;
+  font-size: 1.45rem;
+  font-weight: 800;
+  line-height: 1.05;
+  letter-spacing: 0.01em;
+  color: var(--collab-pearl);
+}
+
+.collab-card__role {
+  margin: 0.3rem 0 0;
+  font-size: 0.8rem;
+  line-height: 1.5;
+  color: rgba(244, 246, 251, 0.55);
+}
+
+.collab-card__divider {
+  margin-top: 1rem;
+  height: 1px;
+  background: linear-gradient(90deg, rgba(185, 208, 244, 0.6) 0%, rgba(199, 189, 240, 0.3) 45%, transparent 100%);
+}
+
+.collab-card__tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 0.85rem;
+  margin: 0.9rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.collab-card__tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.38rem;
+  font-size: 0.6875rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  color: rgba(244, 246, 251, 0.7);
+}
+
+.collab-card__tag svg {
+  width: 14px;
+  height: 14px;
+  color: var(--collab-lavender-soft);
+  filter: drop-shadow(0 0 6px rgba(199, 189, 240, 0.4));
+}
+
+/* ============================================================================
+   LIGHT-MODE VARIANT — pearl frame on a bright field
+============================================================================ */
+.collab-card--light {
+  --collab-surface: linear-gradient(
+      168deg,
+      rgba(255, 255, 255, 0.92) 0%,
+      rgba(221, 214, 247, 0.55) 40%,
+      rgba(255, 255, 255, 0.95) 100%
+    );
+  border-color: rgba(154, 164, 186, 0.4);
+  box-shadow: 0 24px 50px -30px rgba(73, 86, 120, 0.5), 0 0 0 1px rgba(154, 164, 186, 0.18);
+}
+
+.collab-card--light .collab-card__media-veil {
+  background: linear-gradient(180deg, transparent 0%, rgba(244, 246, 251, 0.85) 76%, #f4f6fb 100%);
+}
+
+.collab-card--light .collab-card__name { color: var(--collab-ink); }
+.collab-card--light .collab-card__role,
+.collab-card--light .collab-card__tag { color: var(--collab-ink-soft); }
+
+.collab-card--light .collab-card__seal-title { color: var(--collab-ink); text-shadow: none; }
+.collab-card--light .collab-card__seal-sub { color: rgba(27, 34, 51, 0.6); }
+.collab-card--light .collab-card__gloss {
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.5) 0%, transparent 100%);
+}
+
+/* ============================================================================
+   ACCESSIBILITY — honor reduced-motion
+============================================================================ */
+@media (prefers-reduced-motion: reduce) {
+  .collab-card,
+  .collab-card__sweep,
+  .collab-card__particle,
+  .collab-card__aperture,
+  .collab-card__seal-star,
+  .collab-card__seal::before,
+  .collab-card__media::after {
+    animation: none !important;
+    transition: opacity 0.2s linear, box-shadow 0.2s linear !important;
+  }
+  .collab-card:hover { transform: none; }
+}
+
+/* ============================================================================
+   RESPONSIVE
+============================================================================ */
+@media (min-width: 640px) {
+  .collab-card__name { font-size: 1.6rem; }
+  .collab-card__seal-title { font-size: 0.6875rem; letter-spacing: 0.26em; }
+  .collab-card__seal-sub { font-size: 0.5625rem; }
+  .collab-card__body { padding: 0 1.5rem 1.6rem 1.75rem; }
+}
+
+@media (max-width: 380px) {
+  .collab-card__seal { padding: 0.45rem 0.85rem 0.5rem; }
+  .collab-card__seal-title { letter-spacing: 0.18em; }
+  .collab-card__tags { gap: 0.4rem 0.6rem; }
+  .collab-card__tag { font-size: 0.625rem; }
+}

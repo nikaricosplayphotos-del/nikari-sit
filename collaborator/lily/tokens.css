@@ -1,0 +1,111 @@
+/* @/styles/lily/tokens.css (Localizado em collaborator/lily/tokens.css) */
+
+/* ----------------------------------------------------
+   BASE TOKENS (Paleta Primitiva - Nunca mudam)
+---------------------------------------------------- */
+:root {
+  --lc-palette-white: #ffffff;
+  --lc-palette-slate-50: #f8fafc;
+  --lc-palette-sky-50: #f0f9ff;
+  --lc-palette-sky-100: #e0f2fe;
+  --lc-palette-sky-200: #bae6fd;
+  --lc-palette-sky-300: #7dd3fc;
+  --lc-palette-blue-400: #60a5fa;
+  --lc-palette-amber-300: #fcd34d;
+  --lc-palette-yellow-300: #fde047;
+  --lc-palette-violet-200: #ddd6fe;
+  --lc-palette-violet-300: #c4b5fd;
+  --lc-palette-violet-400: #a78bfa;
+  --lc-palette-violet-dark: #7c6ac4;
+  --lc-palette-green-300: #86efac;
+  --lc-palette-navy-base: #1e4078;
+  --lc-palette-navy-dark: #0f2850;
+
+  /* Constantes de Espaçamento e Timings */
+  --lc-radius-base: 1.35rem;
+  --lc-radius-lg: 2rem;
+  --lc-radius-inner: 1rem;
+  --lc-radius-inner-lg: 1.25rem;
+  --lc-frame-inset: 0.625rem;
+  --lc-corner-size: 3.4rem;
+
+  --lc-transition-base: 0.4s ease;
+  --lc-transition-fast: 0.25s ease;
+  --lc-transition-very-fast: 0.2s ease;
+
+  --lc-blur-backdrop: blur(8px);
+  --lc-blur-garden-glow: blur(18px);
+}
+
+@media (min-width: 640px) {
+  :root {
+    --lc-frame-inset: 0.8125rem;
+    --lc-corner-size: 3.75rem;
+  }
+}
+
+/* ----------------------------------------------------
+   THEME TOKENS (Semânticos - Estes mudam via data-theme)
+   Padrão: Dark Theme
+---------------------------------------------------- */
+:root,
+[data-theme="dark"],
+[data-theme="nikari-dark"] {
+  /* Text & Accents */
+  --lc-text-primary: var(--lc-palette-slate-50);
+  --lc-text-secondary: var(--lc-palette-sky-50);
+  --lc-text-muted: rgba(30, 64, 120, 0.72);
+  --lc-text-eyebrow: rgba(15, 40, 80, 0.9);
+  
+  --lc-petal-color: var(--lc-palette-slate-50);
+  --lc-petal-stroke: var(--lc-palette-sky-200);
+
+  /* Effects & Tints */
+  --lc-mist-tint-purple: rgba(167, 139, 250, 0.14);
+  --lc-mist-tint-blue: rgba(125, 211, 252, 0.1);
+  --lc-mist-tint-light: rgba(221, 214, 254, 0.06);
+  --lc-vignette-color: rgba(124, 106, 196, 0.12);
+  --lc-ambient-glow: rgba(134, 239, 172, 0.08);
+
+  /* Shadows Base */
+  --lc-shadow-card: 0 0 1px rgba(248, 250, 252, 0.72), 0 0 14px rgba(240, 249, 255, 0.34), 0 0 32px rgba(186, 230, 253, 0.11), 0 0 46px rgba(125, 211, 252, 0.07);
+  --lc-shadow-card-hover: 0 0 1px rgba(255, 255, 255, 0.82), 0 0 16px rgba(240, 249, 255, 0.4), 0 0 36px rgba(186, 230, 253, 0.14), 0 0 52px rgba(125, 211, 252, 0.09);
+  --lc-shadow-inner: inset 0 0 0 1px rgba(248, 250, 252, 0.58), inset 0 0 0 2px rgba(252, 211, 77, 0.52), 0 0 10px rgba(240, 249, 255, 0.26), 0 0 22px rgba(186, 230, 253, 0.1);
+  --lc-shadow-inner-hover: inset 0 0 0 1px rgba(248, 250, 252, 0.62), inset 0 0 0 2px rgba(252, 211, 77, 0.56), 0 0 12px rgba(240, 249, 255, 0.32), 0 0 26px rgba(186, 230, 253, 0.13);
+  --lc-shadow-floral-frame: inset 0 0 28px rgba(252, 211, 77, 0.2), inset 0 0 40px rgba(125, 211, 252, 0.18), inset 0 0 0 1px rgba(252, 211, 77, 0.22);
+  --lc-shadow-backdrop: inset 0 0 0 1px rgba(248, 250, 252, 0.12);
+  
+  /* Text Shadows */
+  --lc-shadow-text-eyebrow: 0 1px 2px rgba(240, 249, 255, 0.95), 0 1px 5px rgba(125, 211, 252, 0.45), 0 2px 8px rgba(30, 64, 120, 0.25);
+  --lc-shadow-text-title: 0 1px 3px rgba(15, 40, 80, 0.65), 0 2px 10px rgba(15, 40, 80, 0.55), 0 4px 18px rgba(30, 64, 120, 0.45), 0 0 24px rgba(96, 165, 250, 0.38), 0 0 28px rgba(125, 211, 252, 0.28);
+  --lc-shadow-text-desc: 0 1px 3px rgba(15, 40, 80, 0.55), 0 2px 10px rgba(0, 0, 0, 0.38);
+  --lc-shadow-text-seal: 0 2px 6px rgba(30, 64, 120, 0.45);
+  --lc-shadow-alias: 0 1px 4px rgba(248, 250, 252, 0.55);
+
+  /* Gradients Base */
+  --lc-grad-art: radial-gradient(ellipse 72% 56% at 50% 100%, rgba(125, 211, 252, 0.22) 0%, transparent 58%), radial-gradient(ellipse 46% 42% at 12% 78%, rgba(221, 214, 254, 0.2) 0%, transparent 54%), radial-gradient(ellipse 46% 42% at 88% 76%, rgba(186, 230, 253, 0.18) 0%, transparent 52%), radial-gradient(ellipse 38% 32% at 50% 38%, rgba(196, 181, 253, 0.14) 0%, transparent 68%), linear-gradient(172deg, var(--lc-palette-violet-200) 0%, #c8d8f4 24%, #dce8f8 48%, var(--lc-palette-violet-200) 72%, var(--lc-palette-sky-300) 100%);
+  --lc-grad-vignette: radial-gradient(ellipse 96% 92% at 50% 50%, transparent 36%, color-mix(in srgb, var(--lc-mist-tint-purple) 100%, transparent) 78%, var(--lc-vignette-color) 100%);
+  --lc-grad-depth: linear-gradient(90deg, color-mix(in srgb, var(--lc-mist-tint-blue) 100%, transparent) 0%, transparent 16%, transparent 84%, color-mix(in srgb, var(--lc-mist-tint-blue) 100%, transparent) 100%), linear-gradient(0deg, color-mix(in srgb, var(--lc-ambient-glow) 100%, transparent) 0%, transparent 28%);
+  --lc-grad-garden-glow: radial-gradient(ellipse 72% 68% at 50% 88%, rgba(240, 249, 255, 0.42) 0%, rgba(125, 211, 252, 0.22) 42%, transparent 72%);
+  --lc-grad-name: linear-gradient(180deg, var(--lc-palette-white) 0%, var(--lc-palette-sky-100) 38%, var(--lc-palette-sky-200) 100%);
+  --lc-grad-backdrop: linear-gradient(118deg, rgba(30, 64, 120, 0.22) 0%, rgba(30, 64, 120, 0.14) 36%, rgba(125, 211, 252, 0.1) 62%, transparent 90%);
+}
+
+/* ----------------------------------------------------
+   LIGHT THEME OVERRIDES (Se aplicar light mode)
+---------------------------------------------------- */
+[data-theme="light"],
+[data-theme="nikari-light"] {
+  /* Em modo claro, o texto precisa ser legível ou inverter sombras pesadas */
+  --lc-text-primary: #0f172a; 
+  --lc-text-secondary: #1e293b;
+  --lc-text-muted: rgba(15, 40, 80, 0.85);
+
+  --lc-shadow-text-title: 0 1px 3px rgba(255, 255, 255, 0.65), 0 2px 10px rgba(255, 255, 255, 0.55);
+  --lc-shadow-text-desc: 0 1px 3px rgba(255, 255, 255, 0.85);
+  
+  --lc-grad-name: linear-gradient(180deg, #1e3a8a 0%, #1d4ed8 38%, #2563eb 100%);
+  --lc-mist-tint-purple: rgba(139, 92, 246, 0.1);
+  --lc-ambient-glow: rgba(52, 211, 153, 0.1);
+  --lc-grad-backdrop: linear-gradient(118deg, rgba(255, 255, 255, 0.6) 0%, rgba(255, 255, 255, 0.4) 36%, rgba(224, 242, 254, 0.5) 62%, transparent 90%);
+}

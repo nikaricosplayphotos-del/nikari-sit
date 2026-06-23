@@ -1,0 +1,378 @@
+/* ============================================================================
+   Linked Profile Indicator — centralized, theme-aware badge for cosplayer cards.
+   Communicates whether an account is officially linked to a cosplayer profile.
+   Colors inherit per card skin via the `--lpi-*` variables (see theme scopes).
+   ========================================================================== */
+
+.linked-profile-indicator {
+  /* NIKARI default palette (premium amber/orange); overridden per theme below. */
+  --lpi-accent: #ffb86b;
+  --lpi-accent-strong: #ff7a18;
+  --lpi-glow: rgba(255, 138, 42, 0.5);
+  --lpi-chip-bg: rgba(255, 255, 255, 0.045);
+  --lpi-chip-border: rgba(255, 255, 255, 0.12);
+  --lpi-neutral: #c4c8d2;
+  --lpi-neutral-dim: rgba(196, 200, 210, 0.5);
+  --lpi-tooltip-bg: rgba(13, 13, 17, 0.96);
+  --lpi-tooltip-border: rgba(255, 255, 255, 0.12);
+  --lpi-tooltip-text: rgba(255, 255, 255, 0.72);
+
+  position: relative;
+  display: inline-flex;
+  margin: 0.55rem 0 0.15rem;
+  vertical-align: middle;
+  font-family: inherit;
+  outline: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* ---------- chip ---------- */
+.linked-profile-indicator__chip {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.42rem;
+  padding: 0.28rem 0.66rem 0.28rem 0.52rem;
+  border-radius: 999px;
+  border: 1px solid var(--lpi-chip-border);
+  background: var(--lpi-chip-bg);
+  font-size: 0.66rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  line-height: 1;
+  white-space: nowrap;
+  overflow: hidden;
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  transition:
+    border-color 0.3s ease,
+    background 0.3s ease,
+    box-shadow 0.3s ease,
+    transform 0.3s ease,
+    color 0.3s ease;
+}
+
+.linked-profile-indicator__glyph {
+  width: 1.05rem;
+  height: 1.05rem;
+  flex-shrink: 0;
+  overflow: visible;
+}
+
+.linked-profile-indicator__label {
+  position: relative;
+  z-index: 1;
+}
+
+/* ---------- svg glyph parts ---------- */
+.lpi-frame {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.4;
+  stroke-linejoin: round;
+}
+
+.lpi-iris {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1;
+  opacity: 0.85;
+}
+
+.lpi-blades {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1;
+  stroke-linecap: round;
+  opacity: 0.78;
+}
+
+.lpi-core {
+  fill: currentColor;
+}
+
+.lpi-spark {
+  fill: currentColor;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+/* ============================================================================
+   LINKED STATE — premium, glowing, theme-colored, soft shimmer.
+   ========================================================================== */
+.linked-profile-indicator.is-linked .linked-profile-indicator__chip {
+  color: var(--lpi-accent);
+  border-color: color-mix(in srgb, var(--lpi-accent) 55%, transparent);
+  background: linear-gradient(
+    135deg,
+    color-mix(in srgb, var(--lpi-accent) 16%, transparent),
+    color-mix(in srgb, var(--lpi-accent-strong) 7%, transparent)
+  );
+  box-shadow:
+    0 0 0 1px color-mix(in srgb, var(--lpi-accent) 18%, transparent),
+    0 6px 20px -8px var(--lpi-glow),
+    inset 0 0 12px -7px var(--lpi-glow);
+}
+
+.is-linked .linked-profile-indicator__label {
+  color: color-mix(in srgb, var(--lpi-accent) 78%, #ffffff 22%);
+  text-shadow: 0 0 10px var(--lpi-glow);
+}
+
+.is-linked .linked-profile-indicator__glyph {
+  color: var(--lpi-accent);
+  filter: drop-shadow(0 0 4px var(--lpi-glow));
+  animation: lpi-iris-breathe 4.5s ease-in-out infinite;
+}
+
+.is-linked .lpi-spark {
+  animation: lpi-spark-twinkle 3s ease-in-out infinite;
+}
+
+.linked-profile-indicator__shimmer {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  background: linear-gradient(
+    105deg,
+    transparent 38%,
+    color-mix(in srgb, var(--lpi-accent) 32%, transparent) 50%,
+    transparent 62%
+  );
+  transform: translateX(-130%);
+  animation: lpi-shimmer 5s ease-in-out infinite;
+}
+
+/* ============================================================================
+   UNLINKED STATE — neutral silver, no glow, softer, clearly distinguishable.
+   ========================================================================== */
+.linked-profile-indicator.is-unlinked .linked-profile-indicator__chip {
+  color: var(--lpi-neutral);
+  border-color: var(--lpi-neutral-dim);
+  border-style: dashed;
+  background: color-mix(in srgb, var(--lpi-neutral) 6%, transparent);
+  opacity: 0.82;
+  box-shadow: none;
+}
+
+.is-unlinked .linked-profile-indicator__label {
+  color: var(--lpi-neutral);
+  font-weight: 600;
+}
+
+.is-unlinked .linked-profile-indicator__glyph {
+  color: var(--lpi-neutral);
+  opacity: 0.85;
+}
+
+.is-unlinked .lpi-frame {
+  stroke-width: 1.2;
+}
+
+/* ---------- hover / focus ---------- */
+.linked-profile-indicator:hover .linked-profile-indicator__chip,
+.linked-profile-indicator:focus-visible .linked-profile-indicator__chip {
+  transform: translateY(-1px);
+}
+
+.is-linked:hover .linked-profile-indicator__chip,
+.is-linked:focus-visible .linked-profile-indicator__chip {
+  box-shadow:
+    0 0 0 1px color-mix(in srgb, var(--lpi-accent) 30%, transparent),
+    0 8px 24px -8px var(--lpi-glow),
+    inset 0 0 14px -6px var(--lpi-glow);
+}
+
+.is-unlinked:hover .linked-profile-indicator__chip,
+.is-unlinked:focus-visible .linked-profile-indicator__chip {
+  opacity: 0.95;
+  border-color: color-mix(in srgb, var(--lpi-neutral) 60%, transparent);
+}
+
+/* ============================================================================
+   TOOLTIP
+   ========================================================================== */
+.linked-profile-indicator__tooltip {
+  position: absolute;
+  bottom: calc(100% + 0.55rem);
+  left: 0;
+  z-index: 40;
+  display: flex;
+  flex-direction: column;
+  gap: 0.22rem;
+  min-width: 12rem;
+  max-width: 17rem;
+  padding: 0.62rem 0.72rem;
+  border-radius: 0.72rem;
+  border: 1px solid var(--lpi-tooltip-border);
+  background: var(--lpi-tooltip-bg);
+  box-shadow: 0 14px 34px -12px rgba(0, 0, 0, 0.65);
+  text-transform: none;
+  letter-spacing: normal;
+  opacity: 0;
+  transform: translateY(4px) scale(0.98);
+  transform-origin: bottom left;
+  pointer-events: none;
+  transition: opacity 0.2s ease, transform 0.2s ease;
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+
+.linked-profile-indicator__tooltip::after {
+  content: "";
+  position: absolute;
+  top: 100%;
+  left: 1.1rem;
+  border: 5px solid transparent;
+  border-top-color: var(--lpi-tooltip-bg);
+}
+
+.linked-profile-indicator:hover .linked-profile-indicator__tooltip,
+.linked-profile-indicator:focus-visible .linked-profile-indicator__tooltip {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+
+.linked-profile-indicator__tooltip-title {
+  font-size: 0.72rem;
+  font-weight: 800;
+  color: var(--lpi-accent);
+  letter-spacing: 0.02em;
+}
+
+.is-unlinked .linked-profile-indicator__tooltip-title {
+  color: var(--lpi-neutral);
+}
+
+.linked-profile-indicator__tooltip-text {
+  font-size: 0.68rem;
+  line-height: 1.45;
+  color: var(--lpi-tooltip-text);
+}
+
+/* ============================================================================
+   THEME SCOPES — inherit each card skin's signature colors automatically.
+   New custom cards fall back to the NIKARI default palette above.
+   ========================================================================== */
+
+/* Standard collaborator card — NIKARI amber/orange */
+.collaborator-profile-card .linked-profile-indicator {
+  --lpi-accent: #ffb86b;
+  --lpi-accent-strong: #ff7a18;
+  --lpi-glow: rgba(255, 138, 42, 0.5);
+}
+
+/* Spirit Blossom (sayuri_lly) — sakura pink / rose */
+.sb-collaborator-card .linked-profile-indicator {
+  --lpi-accent: #f9a8d4;
+  --lpi-accent-strong: #ec4899;
+  --lpi-glow: rgba(244, 114, 182, 0.5);
+}
+
+/* Celestial Lily (lily_cyber) — divine gold + sky */
+.lc-collaborator-card .linked-profile-indicator {
+  --lpi-accent: #fcd34d;
+  --lpi-accent-strong: #f59e0b;
+  --lpi-glow: rgba(186, 230, 253, 0.52);
+}
+
+/* Abyssal Tide (abyssal_tide) — bioluminescent cyan / teal */
+.atc-collaborator-card .linked-profile-indicator {
+  --lpi-accent: #5eead4;
+  --lpi-accent-strong: #22d3ee;
+  --lpi-glow: rgba(34, 211, 238, 0.5);
+}
+
+/* ============================================================================
+   LIGHT MODE (NIKARI Light site theme)
+   ========================================================================== */
+[data-theme="nikari-light"] .linked-profile-indicator {
+  --lpi-chip-bg: rgba(16, 16, 15, 0.04);
+  --lpi-chip-border: rgba(16, 16, 15, 0.16);
+  --lpi-neutral: #6a6e78;
+  --lpi-neutral-dim: rgba(80, 84, 92, 0.42);
+  --lpi-tooltip-bg: rgba(248, 248, 246, 0.98);
+  --lpi-tooltip-border: rgba(16, 16, 15, 0.12);
+  --lpi-tooltip-text: rgba(16, 16, 15, 0.62);
+}
+
+[data-theme="nikari-light"] .is-linked .linked-profile-indicator__label {
+  color: color-mix(in srgb, var(--lpi-accent-strong) 70%, #16140f 30%);
+  text-shadow: none;
+}
+
+[data-theme="nikari-light"] .linked-profile-indicator__tooltip-title {
+  color: color-mix(in srgb, var(--lpi-accent-strong) 78%, #16140f 22%);
+}
+
+/* ============================================================================
+   RESPONSIVE
+   ========================================================================== */
+@media (max-width: 520px) {
+  .linked-profile-indicator__chip {
+    font-size: 0.6rem;
+    gap: 0.34rem;
+    padding: 0.24rem 0.54rem 0.24rem 0.44rem;
+  }
+
+  .linked-profile-indicator__glyph {
+    width: 0.95rem;
+    height: 0.95rem;
+  }
+
+  .linked-profile-indicator__tooltip {
+    min-width: 10.5rem;
+    max-width: 14rem;
+  }
+}
+
+/* ============================================================================
+   REDUCED MOTION
+   ========================================================================== */
+@media (prefers-reduced-motion: reduce) {
+  .linked-profile-indicator__shimmer,
+  .is-linked .linked-profile-indicator__glyph,
+  .is-linked .lpi-spark {
+    animation: none;
+  }
+}
+
+/* ============================================================================
+   KEYFRAMES
+   ========================================================================== */
+@keyframes lpi-shimmer {
+  0% {
+    transform: translateX(-130%);
+  }
+  55% {
+    transform: translateX(130%);
+  }
+  100% {
+    transform: translateX(130%);
+  }
+}
+
+@keyframes lpi-iris-breathe {
+  0%,
+  100% {
+    filter: drop-shadow(0 0 3px var(--lpi-glow));
+  }
+  50% {
+    filter: drop-shadow(0 0 7px var(--lpi-glow));
+  }
+}
+
+@keyframes lpi-spark-twinkle {
+  0%,
+  100% {
+    opacity: 0.35;
+    transform: scale(0.7) rotate(0deg);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.1) rotate(45deg);
+  }
+}

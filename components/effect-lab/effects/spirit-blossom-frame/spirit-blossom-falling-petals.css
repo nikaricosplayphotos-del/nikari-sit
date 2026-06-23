@@ -1,0 +1,215 @@
+/* Pétalas em queda — Spirit Blossom (Sayuri) para moldura de foto */
+
+.sb-frame {
+  --sb-bloom-center-x: 0.55rem;
+  --sb-bloom-center-y: 0.5rem;
+}
+
+.sb-frame__falling-petals {
+  pointer-events: none;
+  position: absolute;
+  inset: 0;
+  z-index: 6;
+  overflow: hidden;
+  border-radius: inherit;
+}
+
+.sb-frame__falling-petal-track {
+  pointer-events: none;
+  position: absolute;
+  top: var(--petal-start-top, 2%);
+  left: var(--petal-left, 50%);
+  z-index: var(--petal-z, 1);
+  width: 0;
+  height: calc(96% - var(--petal-start-top, 2%));
+  overflow: visible;
+}
+
+.sb-frame__falling-petal-mover {
+  pointer-events: none;
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 0;
+  height: 100%;
+  opacity: 0;
+  transform: translate3d(0, 0, 0);
+  transform-origin: calc(var(--petal-width, 12px) * 0.5) calc(var(--petal-height, 15px) * 0.5);
+  animation: sbSakuraGentleFall var(--petal-duration, 48s) ease-in-out infinite;
+  animation-delay: var(--petal-delay, 0s);
+  will-change: transform, opacity;
+}
+
+.sb-frame__falling-petals--paused .sb-frame__falling-petal-mover {
+  animation-play-state: paused !important;
+}
+
+.sb-frame__falling-petal {
+  pointer-events: none;
+  position: absolute;
+  top: 0;
+  left: 0;
+  display: block;
+  width: var(--petal-width, 12px);
+  height: var(--petal-height, 15px);
+  color: var(--petal-color, #f472b6);
+  filter:
+    drop-shadow(0 0 2px rgba(255, 255, 255, 0.45))
+    drop-shadow(0 0 6px rgba(236, 72, 153, 0.28));
+}
+
+.sb-frame__falling-petal--from-corner {
+  filter:
+    drop-shadow(0 0 3px rgba(255, 183, 213, 0.28))
+    drop-shadow(0 0 7px rgba(251, 207, 232, 0.16))
+    drop-shadow(0 0 6px rgba(236, 72, 153, 0.22));
+}
+
+.sb-frame__falling-petal--soft {
+  filter:
+    blur(var(--petal-blur, 0.4px))
+    drop-shadow(0 0 2px rgba(255, 255, 255, 0.38))
+    drop-shadow(0 0 5px rgba(244, 114, 182, 0.24));
+}
+
+.sb-frame__falling-petal-svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  fill: currentColor;
+}
+
+@keyframes sbSakuraGentleFall {
+  0%,
+  22%,
+  26%,
+  49%,
+  53%,
+  76%,
+  80%,
+  100% {
+    opacity: 0;
+    transform: translate3d(0, 0, 0) rotate(var(--petal-rot-start, -12deg)) translateX(0);
+  }
+
+  1% {
+    opacity: var(--petal-opacity, 0.6);
+  }
+
+  5% {
+    transform: translate3d(
+        0,
+        calc(100% * (24% - var(--petal-start-top, 2%)) / (96% - var(--petal-start-top, 2%))),
+        0
+      )
+      rotate(calc(var(--petal-rot-start, -12deg) + 44deg)) translateX(calc(var(--petal-drift, 1) * 3px));
+  }
+
+  10% {
+    transform: translate3d(
+        0,
+        calc(100% * (52% - var(--petal-start-top, 2%)) / (96% - var(--petal-start-top, 2%))),
+        0
+      )
+      rotate(calc(var(--petal-rot-start, -12deg) + 86deg)) translateX(calc(var(--petal-drift, 1) * -2px));
+  }
+
+  16% {
+    opacity: var(--petal-opacity, 0.6);
+    transform: translate3d(
+        0,
+        calc(100% * (78% - var(--petal-start-top, 2%)) / (96% - var(--petal-start-top, 2%))),
+        0
+      )
+      rotate(calc(var(--petal-rot-start, -12deg) + 124deg)) translateX(calc(var(--petal-drift, 1) * 3px));
+  }
+
+  21% {
+    opacity: 0;
+    transform: translate3d(0, 100%, 0) rotate(var(--petal-rot-end, 132deg))
+      translateX(calc(var(--petal-drift, 1) * 3px));
+  }
+
+  27% {
+    opacity: var(--petal-opacity, 0.6);
+  }
+
+  31% {
+    transform: translate3d(
+        0,
+        calc(100% * (24% - var(--petal-start-top, 2%)) / (96% - var(--petal-start-top, 2%))),
+        0
+      )
+      rotate(calc(var(--petal-rot-start, -12deg) + 40deg)) translateX(calc(var(--petal-drift, 1) * 2px));
+  }
+
+  36% {
+    transform: translate3d(
+        0,
+        calc(100% * (52% - var(--petal-start-top, 2%)) / (96% - var(--petal-start-top, 2%))),
+        0
+      )
+      rotate(calc(var(--petal-rot-start, -12deg) + 82deg)) translateX(calc(var(--petal-drift, 1) * -3px));
+  }
+
+  42% {
+    opacity: var(--petal-opacity, 0.6);
+    transform: translate3d(
+        0,
+        calc(100% * (78% - var(--petal-start-top, 2%)) / (96% - var(--petal-start-top, 2%))),
+        0
+      )
+      rotate(calc(var(--petal-rot-start, -12deg) + 120deg)) translateX(calc(var(--petal-drift, 1) * 2px));
+  }
+
+  48% {
+    opacity: 0;
+    transform: translate3d(0, 100%, 0) rotate(var(--petal-rot-end, 132deg))
+      translateX(calc(var(--petal-drift, 1) * 3px));
+  }
+
+  54% {
+    opacity: var(--petal-opacity, 0.6);
+  }
+
+  58% {
+    transform: translate3d(
+        0,
+        calc(100% * (24% - var(--petal-start-top, 2%)) / (96% - var(--petal-start-top, 2%))),
+        0
+      )
+      rotate(calc(var(--petal-rot-start, -12deg) + 42deg)) translateX(calc(var(--petal-drift, 1) * 3px));
+  }
+
+  63% {
+    transform: translate3d(
+        0,
+        calc(100% * (52% - var(--petal-start-top, 2%)) / (96% - var(--petal-start-top, 2%))),
+        0
+      )
+      rotate(calc(var(--petal-rot-start, -12deg) + 84deg)) translateX(calc(var(--petal-drift, 1) * -2px));
+  }
+
+  69% {
+    opacity: var(--petal-opacity, 0.6);
+    transform: translate3d(
+        0,
+        calc(100% * (78% - var(--petal-start-top, 2%)) / (96% - var(--petal-start-top, 2%))),
+        0
+      )
+      rotate(calc(var(--petal-rot-start, -12deg) + 122deg)) translateX(calc(var(--petal-drift, 1) * 3px));
+  }
+
+  75% {
+    opacity: 0;
+    transform: translate3d(0, 100%, 0) rotate(var(--petal-rot-end, 132deg))
+      translateX(calc(var(--petal-drift, 1) * 3px));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sb-frame__falling-petal-mover {
+    animation: none !important;
+    will-change: auto;
+  }
+}

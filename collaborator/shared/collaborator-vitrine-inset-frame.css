@@ -1,0 +1,201 @@
+/** Moldura Colaborador — chifres curvos no topo (V ⚜ P) e na base (nome do evento). */
+
+.photo-card--collaborator-inset,
+.photo-card--theme-frame {
+  box-shadow: none;
+}
+
+/* ---------- vitrine theme frame: make ornaments prominent on small cards ---------- */
+.vitrine-theme-frame {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+}
+
+/* soften the bottom scrim so the lower ornaments are not buried */
+.photo-card--theme-frame .photo-card__vitrine-scrim {
+  background: linear-gradient(
+    to top,
+    color-mix(in srgb, var(--photo-mat) 78%, transparent),
+    transparent 34%
+  );
+}
+
+/* Celestial Lily corners */
+.vitrine-theme-frame .ol-frame__lily-corner {
+  width: 3.1rem;
+  height: 3.1rem;
+  opacity: 1;
+  filter: drop-shadow(0 0 8px rgba(134, 239, 172, 0.6));
+}
+
+/* Spirit Blossom corners */
+.vitrine-theme-frame .sb-frame__floral-corner {
+  width: 3rem;
+  height: 3rem;
+  opacity: 1;
+  filter: drop-shadow(0 0 8px rgba(251, 113, 133, 0.6));
+}
+
+/* Abyssal Tide corners + accents */
+.vitrine-theme-frame .at-frame__coral-corner {
+  width: 3rem;
+  height: 3rem;
+  opacity: 1;
+  filter: drop-shadow(0 0 8px rgba(34, 211, 238, 0.55));
+}
+
+.vitrine-theme-frame .at-frame__coral-accent {
+  width: 3.6rem;
+  opacity: 0.9;
+  filter: drop-shadow(0 0 6px rgba(34, 211, 238, 0.5));
+}
+
+@media (min-width: 640px) {
+  .vitrine-theme-frame .ol-frame__lily-corner {
+    width: 3.6rem;
+    height: 3.6rem;
+  }
+
+  .vitrine-theme-frame .sb-frame__floral-corner,
+  .vitrine-theme-frame .at-frame__coral-corner {
+    width: 3.5rem;
+    height: 3.5rem;
+  }
+}
+
+.nikari-gallery-grid .glass-panel.public-interactive-card.photo-card--collaborator-inset,
+.nikari-gallery-grid .glass-panel.public-interactive-card.photo-card--collaborator-inset:hover,
+.nikari-gallery-grid .glass-panel.public-interactive-card.photo-card--theme-frame,
+.nikari-gallery-grid .glass-panel.public-interactive-card.photo-card--theme-frame:hover {
+  box-shadow: none;
+}
+
+.collaborator-botanical-frame {
+  --collaborator-botanical-stroke: rgba(181, 154, 136, 0.55);
+  --collaborator-botanical-crest: rgba(228, 212, 188, 0.94);
+  --collaborator-botanical-glow: rgba(228, 212, 188, 0.28);
+
+  pointer-events: none;
+  position: absolute;
+  inset: 0;
+}
+
+/* ---------- theme-driven vitrine borders ---------- */
+.collaborator-botanical-frame[data-vitrine-theme="celestial-lily"] {
+  --collaborator-botanical-stroke: color-mix(in srgb, var(--ol-stem-primary, rgba(134, 239, 172, 1)) 66%, transparent);
+  --collaborator-botanical-crest: color-mix(in srgb, var(--ol-petal-light, rgba(190, 255, 215, 1)) 96%, transparent);
+  --collaborator-botanical-glow: color-mix(in srgb, var(--ol-ambient-glow, rgba(134, 239, 172, 0.4)) 100%, transparent);
+}
+
+.collaborator-botanical-frame[data-vitrine-theme="spirit-blossom"] {
+  --collaborator-botanical-stroke: color-mix(in srgb, var(--sb-petal-deep, rgba(251, 113, 133, 1)) 66%, transparent);
+  --collaborator-botanical-crest: color-mix(in srgb, var(--sb-petal-pink, rgba(255, 194, 214, 1)) 96%, transparent);
+  --collaborator-botanical-glow: color-mix(in srgb, var(--sb-glow-rose, rgba(251, 113, 133, 0.4)) 100%, transparent);
+}
+
+.collaborator-botanical-frame[data-vitrine-theme="abyssal-tide"] {
+  --collaborator-botanical-stroke: color-mix(in srgb, var(--at-biolum-cyan, rgba(34, 211, 238, 1)) 66%, transparent);
+  --collaborator-botanical-crest: color-mix(in srgb, var(--at-plankton, rgba(186, 245, 255, 1)) 96%, transparent);
+  --collaborator-botanical-glow: color-mix(in srgb, var(--at-caustic-light, rgba(34, 211, 238, 0.4)) 100%, transparent);
+}
+
+.collaborator-botanical-frame__border {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.collaborator-botanical-frame__border-trace {
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.collaborator-botanical-frame__border-trace--shadow {
+  stroke: rgba(8, 6, 4, 0.5);
+  stroke-width: 1.5px;
+}
+
+.collaborator-botanical-frame__border-trace--line {
+  stroke: var(--collaborator-botanical-stroke);
+  stroke-width: 1px;
+  filter: drop-shadow(0 0 3px var(--collaborator-botanical-glow));
+}
+
+.collaborator-botanical-frame__border--sm {
+  display: none;
+}
+
+.collaborator-botanical-frame__footer-measure {
+  position: absolute;
+  visibility: hidden;
+  pointer-events: none;
+  white-space: nowrap;
+}
+
+.collaborator-botanical-frame__crest-scrim {
+  position: absolute;
+  top: 0;
+  right: 0;
+  left: 0;
+  z-index: 0;
+  height: calc(100% * 14 / 150);
+  background: linear-gradient(to bottom, rgba(8, 9, 12, 0.92), rgba(8, 9, 12, 0.2) 58%, transparent);
+  pointer-events: none;
+}
+
+.collaborator-botanical-frame__crest {
+  position: absolute;
+  top: calc(100% * 5.25 / 150);
+  left: 50%;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  gap: 0.28rem;
+  padding: 0 0.2rem;
+  background: transparent;
+  color: var(--collaborator-botanical-crest);
+  transform: translate(-50%, -50%);
+}
+
+.collaborator-botanical-frame__crest-letter {
+  font-family: ui-serif, "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+  font-size: 0.4375rem;
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: 0.06em;
+}
+
+.collaborator-botanical-frame__crest-fleur {
+  width: 0.55rem;
+  height: 0.65rem;
+  opacity: 0.96;
+  filter: drop-shadow(0 0 4px var(--collaborator-botanical-glow));
+}
+
+@media (min-width: 640px) {
+  .collaborator-botanical-frame__border--mobile {
+    display: none;
+  }
+
+  .collaborator-botanical-frame__border--sm {
+    display: block;
+  }
+
+  .collaborator-botanical-frame__crest {
+    top: calc(100% * 5.75 / 150);
+    gap: 0.32rem;
+    padding: 0 0.25rem;
+  }
+
+  .collaborator-botanical-frame__crest-letter {
+    font-size: 0.5rem;
+  }
+
+  .collaborator-botanical-frame__crest-fleur {
+    width: 0.6rem;
+    height: 0.7rem;
+  }
+}

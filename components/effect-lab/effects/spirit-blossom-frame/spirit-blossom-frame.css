@@ -1,0 +1,162 @@
+.sb-frame {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  isolation: isolate;
+  border-radius: inherit;
+  background: #08090c;
+}
+
+.sb-frame__photo-img,
+.sb-frame__photo-mock {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+  object-position: center 20%;
+}
+
+.sb-frame__photo-mock {
+  background:
+    radial-gradient(circle at 50% 28%, rgba(255, 183, 213, 0.12), transparent 45%),
+    linear-gradient(180deg, #2a2230 0%, #1a1520 55%, #120f14 100%);
+}
+
+.sb-frame__glow {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background:
+    radial-gradient(circle at 18% 12%, var(--sb-glow-rose, rgba(251, 207, 232, 0.14)), transparent 42%),
+    radial-gradient(circle at 82% 14%, color-mix(in srgb, var(--sb-petal-deep, rgba(244, 114, 182, 0.1)) 100%, transparent), transparent 40%),
+    radial-gradient(ellipse 90% 70% at 50% 100%, color-mix(in srgb, var(--sb-corner-accent, rgba(192, 132, 252, 0.08)) 100%, transparent), transparent 65%);
+}
+
+.sb-frame__mist {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  background:
+    linear-gradient(180deg, rgba(15, 10, 18, 0.2) 0%, transparent 22%, transparent 78%, rgba(15, 10, 18, 0.25) 100%),
+    linear-gradient(90deg, color-mix(in srgb, var(--sb-mist-pink, rgba(251, 207, 232, 0.06)) 100%, transparent) 0%, transparent 10%, transparent 90%, color-mix(in srgb, var(--sb-petal-deep, rgba(244, 114, 182, 0.05)) 100%, transparent) 100%);
+}
+
+.sb-frame__layer {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  transform-origin: center center;
+}
+
+.sb-frame__floral-frame {
+  z-index: 5;
+}
+
+.sb-frame__collaborator-inset {
+  position: absolute;
+  inset: 0;
+  z-index: 6;
+  pointer-events: none;
+}
+
+.sb-frame__floral-corner {
+  position: absolute;
+  width: 2.1rem;
+  height: 2.1rem;
+  color: var(--sb-corner-accent, #f472b6);
+  opacity: 0.82;
+  filter: drop-shadow(0 0 6px rgba(236, 72, 153, 0.22));
+}
+
+.sb-frame__floral-corner--tl {
+  top: 0.15rem;
+  left: 0.15rem;
+}
+
+.sb-frame__floral-corner--tr {
+  top: 0.15rem;
+  right: 0.15rem;
+  transform: scaleX(-1);
+}
+
+.sb-frame__floral-corner--bl {
+  bottom: 0.15rem;
+  left: 0.15rem;
+  transform: scaleY(-1);
+}
+
+.sb-frame__floral-corner--br {
+  right: 0.15rem;
+  bottom: 0.15rem;
+  transform: scale(-1, -1);
+}
+
+.sb-frame__floral-corner-svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.sb-frame-thumb {
+  position: relative;
+  aspect-ratio: 3 / 4;
+  border-radius: 0.85rem;
+  overflow: hidden;
+  background: linear-gradient(165deg, #1a1220, #241a28);
+}
+
+.sb-frame-thumb__glow,
+.sb-frame-thumb__corner,
+.sb-frame-thumb__photo {
+  position: absolute;
+  pointer-events: none;
+}
+
+.sb-frame-thumb__glow {
+  inset: -8%;
+  background: radial-gradient(circle at 22% 18%, rgba(244, 114, 182, 0.22), transparent 48%);
+}
+
+.sb-frame-thumb__photo {
+  inset: 0;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.08), rgba(255, 255, 255, 0.02));
+}
+
+.sb-frame-thumb__corner {
+  top: 0.35rem;
+  left: 0.35rem;
+  width: 1.4rem;
+  height: 1.4rem;
+  color: var(--sb-corner-accent, #f472b6);
+  opacity: 0.85;
+}
+
+.sb-frame-thumb__corner--tr {
+  right: 0.35rem;
+  left: auto;
+  transform: scaleX(-1);
+}
+
+.sb-frame-thumb__petal {
+  position: absolute;
+  top: 0.5rem;
+  right: 0.8rem;
+  width: 0.55rem;
+  color: #fbcfe8;
+  opacity: 0.75;
+}
+
+.sb-frame-thumb__petal--tl {
+  top: 0.45rem;
+  right: auto;
+  left: 0.7rem;
+  transform: rotate(-18deg);
+}
+
+.sb-frame-thumb__petal-svg {
+  display: block;
+  width: 100%;
+}

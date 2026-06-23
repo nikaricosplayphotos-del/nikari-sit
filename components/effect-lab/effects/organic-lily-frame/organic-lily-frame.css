@@ -1,0 +1,219 @@
+.ol-frame {
+  --ol-frame-radius: inherit;
+  position: relative;
+  width: 100%;
+  height: 100%;
+  border-radius: inherit;
+  overflow: hidden;
+  isolation: isolate;
+  background: #08090c;
+}
+
+.ol-frame__ambient-glow {
+  position: absolute;
+  inset: -12%;
+  z-index: 0;
+  pointer-events: none;
+  background: radial-gradient(circle at 22% 88%, var(--ol-ambient-glow, rgba(134, 239, 172, 0.22)), transparent 46%);
+}
+
+.ol-frame__clpf {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  border-radius: inherit;
+  pointer-events: none;
+}
+
+.ol-frame__clpf .clpf__photo {
+  inset: 0;
+  border-radius: inherit;
+  box-shadow: none;
+}
+
+/* Sprays laterais — % do card (vw quebra em preview pequeno) */
+.ol-frame__clpf .clpf__side-spray--left {
+  left: -3%;
+}
+
+.ol-frame__clpf .clpf__side-spray--right {
+  right: -3%;
+}
+
+.ol-frame__clpf .clpf__side-spray--back {
+  width: 24%;
+  height: 50%;
+}
+
+.ol-frame__clpf .clpf__side-spray--mid {
+  width: 28%;
+  height: 60%;
+}
+
+.ol-frame__clpf .clpf__side-spray--front {
+  width: 32%;
+  height: 70%;
+}
+
+.ol-frame__clpf .clpf__side-spray-svg {
+  overflow: visible;
+}
+
+.ol-frame__photo-img,
+.ol-frame__photo-mock {
+  width: 100%;
+  height: 100%;
+  display: block;
+  border-radius: inherit;
+}
+
+.ol-frame__photo-img {
+  object-fit: cover;
+  object-position: center 18%;
+}
+
+.ol-frame__photo-mock {
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.12) 0%, rgba(255, 255, 255, 0.03) 100%);
+}
+
+.ol-frame__inner-border {
+  position: absolute;
+  inset: 6%;
+  z-index: 8;
+  pointer-events: none;
+  border-radius: 0.45rem;
+  box-shadow: inset 0 0 0 1px rgba(252, 211, 77, 0.22);
+}
+
+/* Cantos de lírio — mesmos SVGs do card Celestial Lily (asset compartilhado). */
+.ol-frame__lily-frame {
+  position: absolute;
+  inset: 0;
+  z-index: 7;
+  pointer-events: none;
+  border-radius: inherit;
+}
+
+.ol-frame__lily-corner {
+  position: absolute;
+  width: 2.3rem;
+  height: 2.3rem;
+  color: var(--ol-stem-primary, #bbf7d0);
+  opacity: 0.85;
+  filter: drop-shadow(0 0 6px rgba(125, 211, 252, 0.24));
+}
+
+.ol-frame__lily-corner-svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.ol-frame__lily-corner--tl {
+  top: 0.2rem;
+  left: 0.2rem;
+}
+
+.ol-frame__lily-corner--tr {
+  top: 0.2rem;
+  right: 0.2rem;
+  transform: scaleX(-1);
+}
+
+.ol-frame__lily-corner--bl {
+  bottom: 0.2rem;
+  left: 0.2rem;
+}
+
+.ol-frame__lily-corner--br {
+  bottom: 0.2rem;
+  right: 0.2rem;
+  transform: scaleX(-1);
+}
+
+/* Moldura Colaborador compartilhada (mesma do Spirit Blossom). */
+.ol-frame__collaborator-inset {
+  position: absolute;
+  inset: 0;
+  z-index: 9;
+  pointer-events: none;
+}
+
+/* Miniatura no painel de presets */
+.ol-frame-thumb {
+  position: relative;
+  aspect-ratio: 3 / 4;
+  border-radius: 0.85rem;
+  overflow: hidden;
+  background: linear-gradient(165deg, #10151d, #171f2a);
+}
+
+.ol-frame-thumb__glow,
+.ol-frame-thumb__spray,
+.ol-frame-thumb__border,
+.ol-frame-thumb__atmosphere {
+  position: absolute;
+  pointer-events: none;
+}
+
+.ol-frame-thumb__glow {
+  inset: -10%;
+  background: radial-gradient(circle at 20% 85%, var(--ol-ambient-glow, rgba(134, 239, 172, 0.22)), transparent 45%);
+}
+
+.ol-frame-thumb__border {
+  inset: 10%;
+  border-radius: 0.55rem;
+  box-shadow: inset 0 0 0 1px rgba(252, 211, 77, 0.2);
+}
+
+.ol-frame-thumb__photo {
+  position: absolute;
+  inset: 18% 20%;
+  border-radius: 0.45rem;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.12), rgba(255, 255, 255, 0.03));
+}
+
+.ol-frame-thumb__atmosphere {
+  inset: 0;
+  background:
+    linear-gradient(90deg, color-mix(in srgb, var(--ol-mist-tint, rgba(125, 211, 252, 0.08)) 100%, transparent) 0%, transparent 12%, transparent 88%, color-mix(in srgb, var(--ol-mist-tint, rgba(221, 214, 254, 0.06)) 100%, transparent) 100%),
+    linear-gradient(0deg, color-mix(in srgb, var(--ol-mist-tint, rgba(125, 211, 252, 0.1)) 100%, transparent) 0%, transparent 14%);
+}
+
+.ol-frame__corner {
+  position: absolute;
+  inset: 0;
+}
+
+.ol-frame__clip-bl {
+  clip-path: inset(45% 45% 0 0);
+}
+
+.ol-frame__clip-br {
+  clip-path: inset(45% 0 0 45%);
+}
+
+.ol-frame__clip-tl {
+  clip-path: inset(0 45% 45% 0);
+}
+
+.ol-frame-thumb__spray {
+  width: 38%;
+  bottom: 0;
+  opacity: 0.9;
+}
+
+.ol-frame-thumb__spray--bl {
+  left: -4%;
+}
+
+.ol-frame-thumb__spray--br {
+  right: -4%;
+  transform: scaleX(-1);
+}
+
+.ol-frame-thumb__lily {
+  width: 100%;
+  filter: drop-shadow(0 0 8px rgba(125, 211, 252, 0.25));
+}

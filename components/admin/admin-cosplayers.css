@@ -1,0 +1,286 @@
+/* ============================================================================
+   Admin · Cosplayers grid — modern, compact, cover-forward album cards with
+   animated SVG accents. The Sayuri profile gets the most elevated treatment.
+   ========================================================================== */
+
+.cosp-card {
+  position: relative;
+  display: block;
+  width: 100%;
+  border-radius: 1.05rem;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  background: #121214;
+  overflow: hidden;
+  transition: transform 0.28s ease, box-shadow 0.28s ease, border-color 0.28s ease;
+}
+
+.cosp-card:hover {
+  transform: translateY(-3px);
+  border-color: color-mix(in srgb, var(--accent) 38%, transparent);
+  box-shadow: 0 14px 34px -16px rgba(0, 0, 0, 0.7), 0 0 26px -10px color-mix(in srgb, var(--accent) 40%, transparent);
+}
+
+.cosp-card__media {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+}
+
+.cosp-card__img {
+  object-fit: cover;
+  transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1), filter 0.4s ease;
+}
+
+.cosp-card:hover .cosp-card__img {
+  transform: scale(1.06);
+}
+
+.cosp-card__scrim {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: linear-gradient(
+    180deg,
+    rgba(8, 8, 10, 0.06) 0%,
+    rgba(8, 8, 10, 0.04) 38%,
+    rgba(8, 8, 10, 0.62) 72%,
+    rgba(8, 8, 10, 0.92) 100%
+  );
+}
+
+.cosp-card__icontile {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: rgba(255, 255, 255, 0.28);
+}
+
+/* ---------- variant accents (animated gradient borders + glow) ---------- */
+.cosp-card--collaborator {
+  border-color: transparent;
+  background:
+    linear-gradient(#121013, #121013) padding-box,
+    linear-gradient(135deg, #ffd27a, #d97706, #ffb347, #d97706) border-box;
+  background-size: 100% 100%, 240% 100%;
+  animation: cosp-border-pan 6s ease-in-out infinite;
+  box-shadow: 0 0 18px rgba(217, 119, 6, 0.14), 0 0 34px rgba(217, 119, 6, 0.07);
+}
+
+.cosp-card--collaborator:hover {
+  box-shadow: 0 0 26px rgba(217, 119, 6, 0.24), 0 14px 38px -14px rgba(0, 0, 0, 0.55);
+}
+
+.cosp-card--group {
+  border-color: transparent;
+  background:
+    linear-gradient(#101015, #101015) padding-box,
+    linear-gradient(125deg, #7c3aed, #06b6d4, #6366f1, #a855f7, #7c3aed) border-box;
+  background-size: 100% 100%, 260% 100%;
+  animation: cosp-border-pan 6.4s ease-in-out infinite;
+  box-shadow: 0 0 20px rgba(124, 58, 237, 0.16), 0 0 38px rgba(6, 182, 212, 0.08);
+}
+
+.cosp-card--placeholder {
+  border-color: transparent;
+  background:
+    linear-gradient(#150f0f, #150f0f) padding-box,
+    linear-gradient(125deg, #b91c1c, #ef4444, #fb7185, #dc2626, #991b1b) border-box;
+  background-size: 100% 100%, 260% 100%;
+  animation: cosp-border-pan 6.2s ease-in-out infinite;
+  box-shadow: 0 0 20px rgba(239, 68, 68, 0.16), 0 0 38px rgba(244, 63, 94, 0.09);
+}
+
+.cosp-card--unassigned {
+  border-color: transparent;
+  background:
+    linear-gradient(#14110c, #14110c) padding-box,
+    linear-gradient(125deg, #d97706, #f59e0b, #fbbf24, #14b8a6, #d97706) border-box;
+  background-size: 100% 100%, 260% 100%;
+  animation: cosp-border-pan 6.1s ease-in-out infinite;
+  box-shadow: 0 0 20px rgba(245, 158, 11, 0.16), 0 0 38px rgba(20, 184, 166, 0.09);
+}
+
+/* ---------- Sayuri spotlight — the most elevated card ---------- */
+.cosp-card--sayuri {
+  border-color: transparent;
+  background:
+    linear-gradient(#160f14, #160f14) padding-box,
+    linear-gradient(125deg, #ff9ec4, #f472b6, #c084fc, #fb7185, #ff9ec4) border-box;
+  background-size: 100% 100%, 300% 100%;
+  animation: cosp-border-pan 4.6s ease-in-out infinite, cosp-sayuri-breathe 5s ease-in-out infinite;
+  box-shadow: 0 0 24px rgba(244, 114, 182, 0.28), 0 0 50px rgba(192, 132, 252, 0.16);
+}
+
+.cosp-card--sayuri:hover {
+  transform: translateY(-5px) scale(1.015);
+  box-shadow: 0 0 34px rgba(244, 114, 182, 0.42), 0 18px 46px -16px rgba(0, 0, 0, 0.5);
+}
+
+.cosp-card--sayuri .cosp-card__scrim {
+  background: linear-gradient(
+    180deg,
+    rgba(40, 8, 24, 0.08) 0%,
+    rgba(20, 8, 16, 0.04) 34%,
+    rgba(22, 8, 18, 0.6) 70%,
+    rgba(18, 6, 14, 0.93) 100%
+  );
+}
+
+/* floating sparkles layer (Sayuri only) */
+.cosp-sparkles {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.cosp-sparkle {
+  position: absolute;
+  color: #ffd9ec;
+  opacity: 0;
+  filter: drop-shadow(0 0 4px rgba(255, 158, 196, 0.8));
+  animation: cosp-twinkle 3.4s ease-in-out infinite;
+}
+
+.cosp-sparkle--1 {
+  top: 14%;
+  left: 12%;
+  width: 13px;
+  height: 13px;
+  animation-delay: 0s;
+}
+
+.cosp-sparkle--2 {
+  top: 24%;
+  right: 14%;
+  width: 9px;
+  height: 9px;
+  animation-delay: 0.9s;
+}
+
+.cosp-sparkle--3 {
+  top: 52%;
+  left: 20%;
+  width: 7px;
+  height: 7px;
+  animation-delay: 1.7s;
+}
+
+.cosp-sparkle--4 {
+  bottom: 34%;
+  right: 18%;
+  width: 11px;
+  height: 11px;
+  animation-delay: 2.4s;
+}
+
+.cosp-love-heart {
+  animation: cosp-heart 1.8s ease-in-out infinite;
+  transform-origin: center;
+}
+
+/* ---------- management cards (Colaboradores tab) ---------- */
+.cosp-mgmt {
+  position: relative;
+  border-radius: 1.05rem;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: #121214;
+  transition: box-shadow 0.28s ease, border-color 0.28s ease, transform 0.28s ease;
+}
+
+.cosp-mgmt--collaborator {
+  border-color: transparent;
+  background:
+    linear-gradient(#141017, #141017) padding-box,
+    linear-gradient(135deg, #ffd27a, #d97706, #ffb347, #d97706) border-box;
+  background-size: 100% 100%, 240% 100%;
+  animation: cosp-border-pan 6s ease-in-out infinite;
+  box-shadow: 0 0 16px rgba(217, 119, 6, 0.12), 0 0 30px rgba(217, 119, 6, 0.06);
+}
+
+.cosp-mgmt--sayuri {
+  border-color: transparent;
+  background:
+    linear-gradient(#160f14, #160f14) padding-box,
+    linear-gradient(125deg, #ff9ec4, #f472b6, #c084fc, #fb7185, #ff9ec4) border-box;
+  background-size: 100% 100%, 300% 100%;
+  animation: cosp-border-pan 4.6s ease-in-out infinite, cosp-sayuri-breathe 5s ease-in-out infinite;
+}
+
+/* ---------- tags overview ---------- */
+.cosp-tagbar {
+  position: relative;
+  height: 100%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #ff6600, #ff9a3d);
+  box-shadow: 0 0 12px rgba(255, 102, 0, 0.35);
+}
+
+.cosp-tagbar--group {
+  background: linear-gradient(90deg, #7c3aed, #06b6d4);
+  box-shadow: 0 0 12px rgba(124, 58, 237, 0.3);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cosp-card,
+  .cosp-card__img,
+  .cosp-card--collaborator,
+  .cosp-card--group,
+  .cosp-card--placeholder,
+  .cosp-card--unassigned,
+  .cosp-card--sayuri,
+  .cosp-mgmt--collaborator,
+  .cosp-mgmt--sayuri,
+  .cosp-sparkle,
+  .cosp-love-heart {
+    animation: none !important;
+    transition: none;
+  }
+}
+
+@keyframes cosp-border-pan {
+  0%,
+  100% {
+    background-position: 0% 50%, 0% 50%;
+  }
+  50% {
+    background-position: 0% 50%, 100% 50%;
+  }
+}
+
+@keyframes cosp-sayuri-breathe {
+  0%,
+  100% {
+    box-shadow: 0 0 24px rgba(244, 114, 182, 0.26), 0 0 50px rgba(192, 132, 252, 0.14);
+  }
+  50% {
+    box-shadow: 0 0 32px rgba(244, 114, 182, 0.4), 0 0 60px rgba(192, 132, 252, 0.22);
+  }
+}
+
+@keyframes cosp-twinkle {
+  0%,
+  100% {
+    opacity: 0;
+    transform: scale(0.5) rotate(0deg);
+  }
+  45%,
+  60% {
+    opacity: 1;
+    transform: scale(1) rotate(35deg);
+  }
+}
+
+@keyframes cosp-heart {
+  0%,
+  100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.18);
+  }
+}

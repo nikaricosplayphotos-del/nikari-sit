@@ -1,0 +1,51 @@
+{
+  "name": "nikari",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "lint": "eslint .",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "backfill-previews": "npx tsx scripts/backfill-previews.ts",
+    "purge-b2-thumbnails": "npx tsx scripts/purge-b2-thumbnails.ts",
+    "audit-cosplay-b2": "npx tsx scripts/audit-cosplay-b2-orphans.ts",
+    "backfill-metadata": "npx tsx scripts/backfill-metadata.ts",
+    "sync-orphaned-users": "npx tsx scripts/sync-orphaned-users.ts",
+    "migrate-cosplay-construction": "npx tsx scripts/apply-cosplay-construction-migration.ts",
+    "migrate-cosplay-status": "npx tsx scripts/apply-cosplay-status-migration.ts"
+  },
+  "dependencies": {
+    "@dnd-kit/core": "^6.3.1",
+    "@dnd-kit/sortable": "^10.0.0",
+    "@dnd-kit/utilities": "^3.2.2",
+    "@supabase/ssr": "0.12.0",
+    "@supabase/supabase-js": "2.108.1",
+    "@types/archiver": "^8.0.0",
+    "archiver": "^8.0.0",
+    "framer-motion": "12.40.0",
+    "lucide-react": "^1.20.0",
+    "next": "16.2.9",
+    "react": "19.2.7",
+    "react-dom": "19.2.7",
+    "sharp": "^0.34.5"
+  },
+  "devDependencies": {
+    "@eslint/eslintrc": "^3.3.1",
+    "@tailwindcss/postcss": "^4.3.0",
+    "@types/node": "^22.15.21",
+    "@types/pg": "^8.20.0",
+    "@types/react": "^19.1.6",
+    "@types/react-dom": "^19.1.5",
+    "eslint": "^9.28.0",
+    "eslint-config-next": "16.2.9",
+    "pg": "^8.16.0",
+    "tailwindcss": "4.3.0",
+    "tsx": "^4.19.4",
+    "typescript": "6.0.3",
+    "vitest": "^3.2.4"
+  }
+}
